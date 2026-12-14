@@ -106,7 +106,7 @@ export const contentSchema = z.object({
 });
 export type PortfolioContent = z.infer<typeof contentSchema>;
 export const defaultContent: PortfolioContent = contentSchema.parse({
-    profile: { name: "Amr Ahmed Abdelhay", location: "Cairo, Egypt · Open to opportunities", title: "Digital Marketing & Brand Growth Specialist", headline: "I build brands", headlineSecond: "from the ground up.", intro: "with experience in paid media, Arabic content and video production.", portrait: "/amr-ahmed-abdelhay.jpeg", github: "https://github.com/AmrAbdelhay", about: "With a 2020 degree in Management Information Systems, I bring a business-first lens to creative work. I moved from sales and Odoo-based operations into end-to-end marketing—then expanded into brand design, short-form video, AI-assisted production, Flutter, and e-commerce development." },
+    profile: { name: "Amr Ahmed Abdelhay", location: "Cairo, Egypt · Open to opportunities", title: "Digital Marketing Specialist", headline: "I build brands", headlineSecond: "from the ground up.", intro: "with experience in paid media, Arabic content and video production.", portrait: "/amr-ahmed-abdelhay.jpeg", github: "https://github.com/AmrAbdelhay", about: "With a 2020 degree in Management Information Systems from Modern Academy, I bring a business-first lens to creative work. I moved from sales and Odoo-based operations into end-to-end marketing—then expanded into brand design, short-form video, AI-assisted production, Flutter, and e-commerce development." },
     nogaMetaScreens: [
         { image: "/work/noga/meta-campaigns.webp", label: "Meta Ads Manager · Campaign overview through 14 Dec 2026. The highlighted campaign generated 905 messaging conversations." },
         { image: "/work/noga/meta-ads.webp", label: "Four ads in the same campaign · EGP 2,609.37 spent, EGP 2.88 per conversation and 63,955 impressions." },
@@ -216,9 +216,15 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
     return contentSchema.parse({
         ...defaultContent,
         ...live,
-        profile: live.profile?.intro === "connecting strategy, content, paid media, design, sales, and digital execution."
-            ? { ...live.profile, intro: defaultContent.profile.intro }
-            : live.profile ?? defaultContent.profile,
+        profile: live.profile ? {
+            ...live.profile,
+            title: live.profile.title === "Digital Marketing & Brand Growth Specialist" ? defaultContent.profile.title : live.profile.title,
+            intro: live.profile.intro === "connecting strategy, content, paid media, design, sales, and digital execution."
+                ? defaultContent.profile.intro : live.profile.intro,
+            about: typeof live.profile.about === "string"
+                ? live.profile.about.replace("With a 2020 degree in Management Information Systems,", "With a 2020 degree in Management Information Systems from Modern Academy,")
+                : live.profile.about,
+        } : defaultContent.profile,
         caseStudies,
         rsDesignsVersion: Math.max(designVersion, 1),
         rsWorksVersion: Math.max(liveVersion, defaultContent.rsWorksVersion),

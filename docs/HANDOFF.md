@@ -2,7 +2,7 @@
 
 Updated **2026-12-15 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUIDE.md` and `ADMIN-SETUP.md`.
 
-Recruitment update (15 December 2026). Production is https://amr-abdelhay.vercel.app (verified anonymous home and 401 admin content before push). The older portfolio-amr-215c alias requires sign-in. No protection changes. CV PDF uses portfolio data only. Awaiting public contact details, replacement portrait and app screenshots. Removed the unverified delivery rate from home. CMS tests, type check, Next build, local 390/1280 checks and playback of seven videos passed.
+Recruitment update (15 December 2026). Production is https://amr-abdelhay.vercel.app (verified anonymous home and 401 admin content before push). The older portfolio-amr-215c alias requires sign-in. No protection changes. CV PDF uses portfolio data only. Public email, Modern Academy and Digital Marketing Specialist added to site and CV. The CV includes a link to the Noga store. Awaiting replacement portrait and app screenshots. Removed the unverified delivery rate from home. CMS tests, type check, Next build, local 390/1280 checks and playback of seven videos passed.
 
 Noga update on base e04da44 adds the brand journey, #noga-testing and #noga-journey in app/noga-story.tsx. The comparison and thumbnail positions use public/work/noga/meta-ads.webp directly. Keep the four rows in screenshot order and review them if replacing that asset. The report cannot establish budget-change impact or ad-level sales. Checked at 390 and 1280 px. No CMS writes.
 

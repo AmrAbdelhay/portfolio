@@ -8,6 +8,7 @@ import type { PortfolioContent } from "./cms/content";
 export default function Home({ content }: { content: PortfolioContent }) {
   const { caseStudies, experience, projects, services, stack, profile } = content;
   const nogaMetrics = caseStudies.find(study => study.slug === "noga")?.metrics ?? [];
+  const email = "amr743366@gmail.com";
   const revenue = nogaMetrics.find(metric => metric.label === "Sales revenue")?.value;
   const [activeFilter, setActiveFilter] = useState("All");
   const filters = ["All", ...new Set(projects.filter(p => p.status === "live").map(p => p.category))];
@@ -30,7 +31,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="hero-bottom reveal delay-2">
           <p>I&apos;m <strong>{profile.name}</strong>, a {profile.title} {profile.intro}
             {revenue && <> I founded Noga Home and grew it to <strong>{revenue} in sales</strong> while managing campaigns and selling directly to customers.</>}</p>
-          <div className="hero-actions"><a className="button primary" href="#work">Explore my work <span>↓</span></a><a className="button ghost" href="#experience">Experience</a></div>
+          <div className="hero-actions"><a className="button primary" href="#work">Explore my work <span>↓</span></a><a className="button ghost" href={`mailto:${email}`}>Email me ↗</a></div>
         </div>
         <div className="hero-portrait">
           <img src={profile.portrait} alt={profile.name} />
@@ -94,7 +95,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="stack-panel"><span className="stack-title">TOOLS &amp; CAPABILITIES</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.join(" · ")}</p></div>)}</div>
       </section>
 
-      <footer className="footer shell"><p>Open to digital marketing and brand growth roles.</p><h2>Amr Ahmed Abdelhay</h2><div className="footer-links"><a href="/Amr-Abdelhay-CV.pdf" download>Download CV ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
+      <footer className="footer shell"><p>Open to digital marketing and brand growth roles.</p><h2>Amr Ahmed Abdelhay</h2><div className="footer-links"><a href={`mailto:${email}`}>{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>Download CV ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
     </main>
   );
 }
