@@ -1,15 +1,16 @@
 # Amr Portfolio — handoff / حالة المشروع
 
-Updated **2026-11-10 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUIDE.md` and `ADMIN-SETUP.md`.
+Updated **2026-12-14 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUIDE.md` and `ADMIN-SETUP.md`.
 
 ## Locations and current source
 
 - Repository: https://github.com/AmrAbdelhay/portfolio (public).
 - Current/default branch: `main`.
-- Last application commit before this documentation handoff: `0a95dd57e20454c2cbd46bba208ed011c6733adf` — `Label four new Noga designs as AI`.
+- Local redesign based on main at 3befbe4. No release verified for this change.
 - Existing Vercel project: https://portfolio-amr-215c.vercel.app
 - Portfolio gallery: `/work/noga`, plus RS/Aleem work routes and admin at `/admin`.
-- Local and remote source heads matched before this documentation update. This handoff does not change the rendered portfolio, CMS content, credentials or media.
+- Home now includes mobile navigation, responsive portrait, case and video shortcuts, and a library filtered to live projects. Placeholder entries stay editable in CMS.
+- Noga and RS design editors support search and reach filters. Clear filters to reorder. Replacing a cover keeps additional slides. Tested with local data only, without remote writes.
 
 ## What the owner last requested
 

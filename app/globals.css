@@ -174,8 +174,8 @@ button {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 46% 18%;
-  transform: scale(1.06);
+  object-position: center top;
+
 }
 .reveal {
   animation: rise 0.8s both;
@@ -253,7 +253,7 @@ button {
   overflow: hidden;
   background: var(--lime);
   color: #101211;
-  transform: rotate(-1deg) scale(1.02);
+  transform: skewY(-1deg);
   margin: 45px 0 120px;
 }
 .service-track {
@@ -1099,3 +1099,63 @@ button {
 #noga-designs .creative-reach:not(.organic) { text-transform: uppercase; }
 #noga-feedback .creative-design { height: auto; aspect-ratio: 1; }
 .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  align-content: center;
+  column-gap: 4%;
+  min-height: auto;
+  padding-block: clamp(54px, 7vw, 100px);
+}
+.hero-title {
+  font-size: clamp(54px, 7.45vw, 98px);
+  line-height: .99;
+  margin: 32px 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.hero-title span { margin: 0; }
+.hero-bottom { flex-direction: column; align-items: start; gap: 28px; }
+.hero-bottom p { width: min(100%, 570px); }
+.hero-portrait {
+  display: block;
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px 24px 24px 30%;
+  border: 1px solid var(--line);
+  box-shadow: 10px 10px 0 var(--lime);
+}
+.brand-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.brand-shortcuts a, .filters button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 10px 17px;
+  font-size: 13px;
+}
+.brand-shortcuts a:hover { color: var(--lime); border-color: currentColor; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .nav { height: auto; padding-top: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; order: 3; width: 100%; justify-content: space-between; gap: 4px; font-size: 13px; }
+  .nav-links a, .nav-cta { display: flex; align-items: center; min-height: 46px; }
+  .hero { grid-template-columns: 1fr 78px; padding-block: 30px 46px; align-items: center; }
+  .hero-portrait { grid-area: 1 / 2; aspect-ratio: 1; border-radius: 50%; box-shadow: 3px 3px var(--lime); }
+  .hero-kicker { font-size: 10px; line-height: 1.7; text-wrap: balance; }
+  .hero-title, .hero-bottom { grid-column: 1 / -1; }
+  .hero-title { font-size: 12.2vw; margin: 22px 0; }
+  .hero-actions { width: 100%; gap: 8px; }
+  .hero-actions .button { flex: 1 0 auto; padding-inline: 10px; font-size: 11px; gap: 8px; }
+  .stat-grid strong { font-size: clamp(23px, 7vw, 40px); }
+  .stat-grid span { font-size: 11px; }
+  .impact, .case-section, .project-section, .experience, .about { padding-block: 46px; }
+  .filters button { padding-inline: 12px; font-size: 11px; }
+  .detail-hero h1 { font-size: min(15vw, 72px); }
+}

@@ -74,24 +74,40 @@ function DesignEditor({ value, change, upload, busy, field, brand }: {
     upload: (file: File) => Promise<string>;
     busy: boolean;
 }) {
+    const [query, setQuery] = useState("");
+    const [reach, setReach] = useState("");
+    const search = query.trim().toLowerCase();
+    const matches = value.map((item, index) => ({ item, index })).filter(({ item }) =>
+        (!reach || item.reach === reach) &&
+        [item.title, item.role, item.description, item.designTool].some(text => text?.toLowerCase().includes(search))
+    );
+    const resetFilters = () => { setQuery(""); setReach(""); };
     const updateItem = (index: number, patch: Partial<PortfolioContent["rsDesigns"][number]>) => {
         change(value.map((item, i) => i === index ? { ...item, ...patch } : item));
     };
     const updatePrimaryImage = (index: number, image: string) => {
         const current = value[index];
         const nextImage = { ...((current?.images?.[0]) ?? { label: current?.title ?? "Design" }), image, label: current?.title || "Design" };
-        updateItem(index, { images: [nextImage] });
+        updateItem(index, { images: [nextImage, ...(current.images?.slice(1) ?? [])] });
     };
     return (
         <div className="cms-rs-design-list">
-            {value.map((item, index) => (
-                <div className="cms-rs-design-card" key={`${item.title || "design"}-${index}`}>
+            <div className="design-search">
+                <input type="search" dir="auto" aria-label="بحث في التصميمات" placeholder="بحث بالعنوان أو الوصف أو الأداة" value={query} onChange={e => setQuery(e.target.value)} />
+                <select aria-label="تصفية حسب نوع النشر" value={reach} onChange={e => setReach(e.target.value)}>
+                    <option value="">كل الأنواع</option><option value="Organic">Organic</option><option value="Ad">Ad</option>
+                </select>
+                <span role="status">{matches.length ? `${matches.length} من ${value.length}` : "لا توجد نتائج"}</span>
+                <button type="button" disabled={!query && !reach} onClick={resetFilters}>مسح الفلاتر</button>
+            </div>
+            {matches.map(({ item, index }) => (
+                <div className="cms-rs-design-card" key={index}>
                     <div className="cms-rs-design-top">
                         <strong>{item.title || `تصميم ${index + 1}`}</strong>
                         <div className="cms-rs-design-actions">
-                            <button type="button" disabled={busy || index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; change(next); }}>↑</button>
-                            <button type="button" disabled={busy || index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; change(next); }}>↓</button>
-                            <button type="button" disabled={busy} onClick={() => change(value.filter((_, i) => i !== index))}>حذف</button>
+                            <button type="button" disabled={busy || !!search || !!reach || index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; change(next); }}>↑</button>
+                            <button type="button" disabled={busy || !!search || !!reach || index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; change(next); }}>↓</button>
+                            <button type="button" disabled={busy} onClick={() => { if (window.confirm("حذف هذا التصميم من المسودة؟")) change(value.filter((_, i) => i !== index)); }}>حذف</button>
                         </div>
                     </div>
                     <div className="cms-rs-design-grid">
@@ -109,6 +125,7 @@ function DesignEditor({ value, change, upload, busy, field, brand }: {
             ))}
             <button type="button" className="cms-add-brand" disabled={busy} onClick={() => {
                 const item = newItem("rsDesigns", value as unknown as Value[]) as unknown as PortfolioContent["rsDesigns"][number];
+                resetFilters();
                 change([...value, item]);
             }}>+ إضافة تصميم جديد</button>
         </div>
@@ -272,5 +289,5 @@ export default function Admin() {
     }
     finally {
         setBusy(false);
-    } }}><h2>تسجيل دخول الأدمن</h2><label>البريد الإلكتروني<input type="email" required autoComplete="username" dir="ltr" value={email} onChange={e => setEmail(e.target.value)} /></label><label>كلمة المرور<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label><button disabled={busy}>{busy ? "جاري التحقق…" : "دخول"}</button></form> : <><div className="cms-toolbar"><span>{!content ? "لم يتم تحميل المحتوى" : dirty ? "تغييرات غير محفوظة" : "المسودة محفوظة"}</span><button disabled={busy || !content} onClick={() => save("save")}>حفظ المسودة</button><button className="cms-publish" disabled={busy || !content} onClick={() => save("publish")}>نشر على الموقع</button><button disabled={busy || !dirty} onClick={discard}>استرجاع المحفوظ</button><button disabled={busy || dirty} onClick={async () => { setBusy(true); try { const { error } = await browserDatabase().auth.signOut(); if (error) throw error; setSignedIn(false); setContent(null); setSavedContent(null); setMessage(""); } catch { setMessage("تعذر تسجيل الخروج. حاول مرة أخرى."); } finally { setBusy(false); } }}>خروج</button></div>{!content && <button disabled={busy} onClick={retryLoad}>إعادة تحميل المحتوى</button>}{content && <div className="cms-layout"><nav aria-label="أقسام المحتوى"><span className="cms-nav-heading">عام</span>{generalKeys.map(key => <button key={key} disabled={busy} aria-current={section === key ? "page" : undefined} onClick={() => setSection(key)}>{labels[key] ?? key}</button>)}<span className="cms-nav-heading">البراندات</span>{content.caseStudies.map(b => <button key={b.slug} disabled={busy} aria-current={section === `brand:${b.slug}` ? "page" : undefined} onClick={() => setSection(`brand:${b.slug}`)}>{b.name || b.slug}</button>)}<button disabled={busy} className="cms-add-brand" onClick={addBrand}>+ إضافة براند جديد</button></nav><section><h2>{sectionLabel}</h2><p className="cms-help">عدّل المحتوى واحفظه كمسودة. اضغط «نشر على الموقع» لما تكون جاهز لعرض التعديلات للزوار.</p>{section.startsWith("brand:") ? <BrandPage slug={section.slice(6)} content={content} update={update} upload={upload} busy={busy} onRemove={removeBrand} /> : <fieldset disabled={busy}><Editor key={section} field={section} value={content[section as keyof PortfolioContent] as unknown as Value} upload={upload} change={value => update(section as keyof PortfolioContent, value as unknown as PortfolioContent[keyof PortfolioContent])} /></fieldset>}</section></div>}</>}</main>;
+    } }}><h2>تسجيل دخول الأدمن</h2><label>البريد الإلكتروني<input type="email" required autoComplete="username" dir="ltr" value={email} onChange={e => setEmail(e.target.value)} /></label><label>كلمة المرور<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label><button disabled={busy}>{busy ? "جاري التحقق…" : "دخول"}</button></form> : <><div className="cms-toolbar"><span>{!content ? "لم يتم تحميل المحتوى" : dirty ? "تغييرات غير محفوظة" : "المسودة محفوظة"}</span><button disabled={busy || !content} onClick={() => save("save")}>حفظ المسودة</button><button className="cms-publish" disabled={busy || !content} onClick={() => save("publish")}>نشر على الموقع</button><button disabled={busy || !dirty} onClick={discard}>استرجاع المحفوظ</button><button disabled={busy || dirty} onClick={async () => { setBusy(true); try { const { error } = await browserDatabase().auth.signOut(); if (error) throw error; setSignedIn(false); setContent(null); setSavedContent(null); setMessage(""); } catch { setMessage("تعذر تسجيل الخروج. حاول مرة أخرى."); } finally { setBusy(false); } }}>خروج</button></div>{!content && <button disabled={busy} onClick={retryLoad}>إعادة تحميل المحتوى</button>}{content && <div className="cms-layout"><nav aria-label="أقسام المحتوى"><span className="cms-nav-heading">عام</span>{generalKeys.map(key => <button key={key} disabled={busy} aria-current={section === key ? "page" : undefined} onClick={() => setSection(key)}>{labels[key] ?? key}</button>)}<span className="cms-nav-heading">البراندات</span>{content.caseStudies.map(b => <button key={b.slug} disabled={busy} aria-current={section === `brand:${b.slug}` ? "page" : undefined} onClick={() => setSection(`brand:${b.slug}`)}>{b.name || b.slug}</button>)}<button disabled={busy} className="cms-add-brand" onClick={addBrand}>+ إضافة براند جديد</button></nav><section><h2>{sectionLabel}</h2><p className="cms-help">عدّل المحتوى واحفظه كمسودة. اضغط «نشر على الموقع» لما تكون جاهز لعرض التعديلات للزوار.</p>{section.startsWith("brand:") ? <BrandPage key={section} slug={section.slice(6)} content={content} update={update} upload={upload} busy={busy} onRemove={removeBrand} /> : <fieldset disabled={busy}><Editor key={section} field={section} value={content[section as keyof PortfolioContent] as unknown as Value} upload={upload} change={value => update(section as keyof PortfolioContent, value as unknown as PortfolioContent[keyof PortfolioContent])} /></fieldset>}</section></div>}</>}</main>;
 }

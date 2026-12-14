@@ -3,22 +3,23 @@
 import { useMemo, useState } from "react";
 import type { PortfolioContent } from "./cms/content";
 
-const filters = ["All", "Brand", "Paid Media", "Content", "Video", "Development"];
+
 
 export default function Home({ content }: { content: PortfolioContent }) {
   const { caseStudies, experience, projects, services, stack, profile } = content;
   const nogaMetrics = caseStudies.find(study => study.slug === "noga")?.metrics ?? [];
   const [activeFilter, setActiveFilter] = useState("All");
+  const filters = ["All", ...new Set(projects.filter(p => p.status === "live").map(p => p.category))];
   const visibleProjects = useMemo(
-    () => projects.filter((project) => activeFilter === "All" || project.category === activeFilter),
+    () => projects.filter((project) => project.status === "live" && (activeFilter === "All" || project.category === activeFilter)),
     [activeFilter, projects],
   );
 
   return (
     <main>
       <nav className="nav shell" aria-label="Primary navigation">
-        <a className="brand-mark" href="#top" aria-label="Amr Ahmed Abdelhay, home">AA</a>
-        <div className="nav-links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></div>
+        <a className="brand-mark" href="#" aria-label="Amr Ahmed Abdelhay, home">AA</a>
+        <div className="nav-links"><a href="#work">Work</a><a href="#library">Library</a><a href="#experience">Experience</a><a href="#about">About</a></div>
         <a className="nav-cta" href={profile.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
 
@@ -47,6 +48,11 @@ export default function Home({ content }: { content: PortfolioContent }) {
 
       <section className="case-section shell" id="work">
         <div className="section-head"><div className="section-label"><span>02</span> Selected case studies</div><p>Work that moves from idea to measurable business outcome.</p></div>
+        <nav className="brand-shortcuts" aria-label="Open a case study">
+          {caseStudies.map(study => <a key={study.slug} href={`/work/${study.slug}`}>{study.name} ↗</a>)}
+          {caseStudies.some(study => study.slug === "rs") && <a href="/work/rs#rs-creative">RS videos ↗</a>}
+          {caseStudies.some(study => study.slug === "noga") && <a href="/work/noga#noga-creative">Noga videos ↗</a>}
+        </nav>
         <div className="case-list">
           {caseStudies.map((study, index) => (
             <article className={`case-card ${index === 0 ? "featured" : ""}`} key={study.name}>
@@ -66,14 +72,14 @@ export default function Home({ content }: { content: PortfolioContent }) {
         </div>
       </section>
 
-      <section className="project-section shell">
+      <section className="project-section shell" id="library">
         <div className="section-head"><div className="section-label"><span>03</span> Work library</div><p>A curated space for campaigns, content, visuals, video, and products.</p></div>
-        <div className="filters" role="group" aria-label="Filter projects">{filters.map((filter) => <button key={filter} className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div>
+        <div className="filters" role="group" aria-label="Filter projects">{filters.map((filter) => <button key={filter} aria-pressed={activeFilter === filter} className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div>
         <div className="project-grid">
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.title}>
-              <div className={`project-thumb tone-${project.tone} ${project.image ? "has-image" : ""}`} style={project.image ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.68)), url(${project.image})` } : undefined}><span>{project.category}</span><div className="thumb-title">{project.short}</div>{project.status === "placeholder" && <small>ADD SELECTED WORK</small>}</div>
-              <div className="project-info"><div><h3>{project.title}</h3><p>{project.description}</p></div>{project.link ? <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>↗</a> : <span className="coming">Coming soon</span>}</div>
+              <div className={`project-thumb tone-${project.tone} ${project.image ? "has-image" : ""}`} style={project.image ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.68)), url(${project.image})` } : undefined}><span>{project.category}</span><div className="thumb-title">{project.short}</div></div>
+              <div className="project-info"><div><h3>{project.title}</h3><p>{project.description}</p></div>{project.link ? <a href={project.link} target={project.link.startsWith("/") ? undefined : "_blank"} rel="noreferrer" aria-label={`Open ${project.title}`}>↗</a> : <span className="coming">Coming soon</span>}</div>
             </article>
           ))}
         </div>
@@ -89,7 +95,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="stack-panel"><span className="stack-title">TOOLS &amp; CAPABILITIES</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.join(" · ")}</p></div>)}</div>
       </section>
 
-      <footer className="footer shell"><p>Have a brand, campaign, or digital product in mind?</p><h2>Let&apos;s make it move.</h2><div className="footer-links"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
+      <footer className="footer shell"><p>Have a brand, campaign, or digital product in mind?</p><h2>Let&apos;s make it move.</h2><div className="footer-links"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
     </main>
   );
 }
