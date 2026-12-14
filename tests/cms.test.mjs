@@ -240,3 +240,39 @@ test('Noga v9 adds the two linked posts once and respects later removals', () =>
   next.nogaDesigns.shift();
   assert.deepEqual(mergePortfolioContent(next).nogaDesigns, next.nogaDesigns);
 });
+
+test('Noga upgrades previous sales copy without replacing custom CMS text or metrics', () => {
+  const legacy = structuredClone(defaultContent);
+  const brand = legacy.caseStudies.find(item => item.slug === 'noga');
+  brand.summary = "Built and run the brand from its idea, logo and social pages to content, Meta ads, pricing, profit margins, customer service and sales. Coordinate a production and delivery partner, and develop the website, which is still in progress.";
+  const chapter = legacy.details.noga.chapters.find(item => item.number === '03');
+  chapter.text = "Spoke directly with customers, answered questions, sold through chat, followed orders, and managed the customer experience beyond the ad click.";
+  const next = mergePortfolioContent(legacy);
+  const updated = next.caseStudies.find(item => item.slug === 'noga');
+  assert.match(updated.summary, /nationwide distribution/);
+  assert.deepEqual(updated.metrics, brand.metrics);
+  assert.match(next.details.noga.chapters[2].text, /moderated.*chat.*across Egypt/);
+  chapter.text = 'My custom description';
+  assert.equal(mergePortfolioContent(legacy).details.noga.chapters[2].text, chapter.text);
+});
+
+test('Noga upgrades old sales figures and keeps separate screenshot groups', () => {
+  const old = structuredClone(defaultContent);
+  delete old.nogaMetaScreens;
+  delete old.nogaAdminScreens;
+  const brand = old.caseStudies.find(item => item.slug === 'noga');
+  brand.metrics = [{ label: 'Sales revenue', value: 'EGP 250K' }, { label: 'Estimated ROAS', value: '10×' }];
+  const next = mergePortfolioContent(old);
+  assert.deepEqual(next.caseStudies.find(item => item.slug === 'noga').metrics.map(m => m.value), ['EGP 500K', '95%']);
+  assert.equal(next.nogaMetaScreens.length, 2);
+  assert.equal(next.nogaAdminScreens.length, 4);
+  assert.equal(next.projects.find(p => p.title === 'Noga Home Store').link, 'https://noga-home-store.nogahome.workers.dev/');
+  next.nogaMetaScreens = [];
+  next.nogaAdminScreens = [];
+  assert.deepEqual(mergePortfolioContent(next).nogaMetaScreens, []);
+  assert.deepEqual(mergePortfolioContent(next).nogaAdminScreens, []);
+  next.nogaMetaScreens.push({ image: '/meta.jpg', label: 'Meta' });
+  next.nogaAdminScreens.push({ image: '/store.jpg', label: 'Admin' });
+  assert.equal(mergePortfolioContent(next).nogaAdminScreens[0].image, '/store.jpg');
+  assert.equal(mergePortfolioContent(next).nogaMetaScreens[0].image, '/meta.jpg');
+});

@@ -20,6 +20,8 @@ export const contentSchema = z.object({
     experience: z.array(z.object({ period: text, role: text, company: text, description: text })).max(50),
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
     aleemDesigns: z.array(z.object({ image: url, label: text })).max(200),
+    nogaMetaScreens: images.default([]),
+    nogaAdminScreens: images.default([]),
     nogaDesigns: z.array(designWork).max(200).default([]),
     nogaDesignsVersion: z.number().int().min(0).default(9),
     rsDesignsVersion: z.number().int().min(0).default(1),
@@ -61,8 +63,14 @@ export const contentSchema = z.object({
     }
     for (const brand of value.caseStudies) {
         if (brand.template === "noga") {
-            if (brand.summary.startsWith("Built and ran the brand end to end:")) brand.summary = caseStudies.find(study => study.slug === "noga")!.summary;
+            if (brand.summary.startsWith("Built and ran the brand end to end:") || brand.summary === "Built and run the brand from its idea, logo and social pages to content, Meta ads, pricing, profit margins, customer service and sales. Coordinate a production and delivery partner, and develop the website, which is still in progress.") brand.summary = caseStudies.find(study => study.slug === "noga")!.summary;
             const story = value.details[brand.slug];
+            const sales = story?.chapters.find(chapter => chapter.number === "03");
+            if (sales?.text === "Spoke directly with customers, answered questions, sold through chat, followed orders, and managed the customer experience beyond the ad click.") {
+                const updated = details.noga.chapters.find(chapter => chapter.number === "03")!;
+                sales.text = updated.text;
+                if (sales.title === "Sales & customer operations") sales.title = updated.title;
+            }
             if (story?.intro.startsWith("Noga Home is the full story of a brand I built and operated myself.")) value.details[brand.slug] = structuredClone(details.noga);
         }
         if (brand.template !== "rs") continue;
@@ -78,7 +86,7 @@ export const contentSchema = z.object({
     }
     for (const project of value.projects) {
         if (project.title === "Noga Home Store") {
-            project.link = "https://noga-home-store.amr743366.workers.dev/";
+            project.link = "https://noga-home-store.nogahome.workers.dev/";
             project.description = "E-commerce storefront and admin workflow designed and developed by me. Work in progress.";
         }
         if (project.title === "RS: Sales to Marketing") {
@@ -99,6 +107,16 @@ export const contentSchema = z.object({
 export type PortfolioContent = z.infer<typeof contentSchema>;
 export const defaultContent: PortfolioContent = contentSchema.parse({
     profile: { name: "Amr Ahmed Abdelhay", location: "Cairo, Egypt · Open to opportunities", title: "Digital Marketing & Brand Growth Specialist", headline: "I build brands", headlineSecond: "from the ground up.", intro: "connecting strategy, content, paid media, design, sales, and digital execution.", portrait: "/amr-ahmed-abdelhay.jpeg", github: "https://github.com/AmrAbdelhay", about: "With a 2020 degree in Management Information Systems, I bring a business-first lens to creative work. I moved from sales and Odoo-based operations into end-to-end marketing—then expanded into brand design, short-form video, AI-assisted production, Flutter, and e-commerce development." },
+    nogaMetaScreens: [
+        { image: "/work/noga/meta-campaigns.webp", label: "Meta Ads Manager · Campaign overview through 14 Dec 2026. The highlighted campaign generated 905 messaging conversations." },
+        { image: "/work/noga/meta-ads.webp", label: "Four ads in the same campaign · EGP 2,609.37 spent, EGP 2.88 per conversation and 63,955 impressions." },
+    ],
+    nogaAdminScreens: [
+        { image: "/work/noga/store-overview.webp", label: "Noga Home admin dashboard · Order management, product setup and stock alerts." },
+        { image: "/work/noga/store-orders.webp", label: "Order management · Record a sale, filter orders by status and export the order list." },
+        { image: "/work/noga/store-crm.webp", label: "Customer management · Track new leads, repeat customers and follow-ups." },
+        { image: "/work/noga/store-follow-up.webp", label: "Follow-up log · Record calls, WhatsApp messages, callback requests and notes." },
+    ],
     caseStudies, projects, services, experience, stack, aleemDesigns, details, rsWorks, nogaDesigns, rsDesigns: [
         {
             title: "RS DE1",
@@ -181,16 +199,17 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
     ) : updatedNogaDesigns;
     const legacyNogaMetrics = {
         contacts: { value: "5,760", label: "Messaging contacts (campaign sum)" },
-        "est. ROAS": { value: "10×", label: "Estimated ROAS" },
-        revenue: { value: "EGP 250K", label: "Sales revenue" },
+        personalSales: { value: "95%", label: "Sales I closed personally (est.)" },
+        revenue: { value: "EGP 500K", label: "Sales revenue" },
     };
     const caseStudies = (live.caseStudies ?? defaultContent.caseStudies).map(study => {
         if (study.slug !== "noga" || !study.metrics)
             return study;
         return { ...study, metrics: study.metrics.map(metric => {
             if ((metric.label === "contacts" || metric.label === "Messaging contacts") && metric.value === "3.2K+") return legacyNogaMetrics.contacts;
-            if (metric.label === "est. ROAS" && metric.value === "7.6×") return legacyNogaMetrics["est. ROAS"];
+            if ((metric.label === "est. ROAS" && metric.value === "7.6×") || (metric.label === "Estimated ROAS" && metric.value === "10×")) return legacyNogaMetrics.personalSales;
             if (metric.label === "revenue" && metric.value === "EGP 112K") return legacyNogaMetrics.revenue;
+            if (metric.label === "Sales revenue" && metric.value === "EGP 250K") return legacyNogaMetrics.revenue;
             return metric;
         }) };
     });

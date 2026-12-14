@@ -12,13 +12,19 @@ Updated **2026-12-14 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUID
 - Home now includes mobile navigation, responsive portrait, case and video shortcuts, and a library filtered to live projects. Placeholder entries stay editable in CMS.
 - Noga and RS design editors support search and reach filters. Clear filters to reorder. Replacing a cover keeps additional slides. Tested with local data only, without remote writes.
 
+## December 14 release on main (base c0e9114)
+
+23 CMS tests, TypeScript and Next build passed. Local browser checks confirmed all six screenshots load at 390 and 1280 px. Review /work/noga#noga-meta and /work/noga#noga-admin. No CMS publication or credentials changed. Confirm the scope of EGP 50K spending before attributing it to ads. Check GitHub commit status for Vercel deployment.
+
 ## What the owner last requested
+
+Noga copy update covers moderation, direct chat sales and distribution across Egypt. Owner clarified the project is the Noga website. Store URL is https://noga-home-store.nogahome.workers.dev/. Two cropped Meta screenshots show the campaign list and a four-ad breakdown of the same 905 conversations. Keep these separate from the older 26-campaign export. The four store screenshots cover overview, orders, CRM and follow-up tools. Customer records, addresses, contact details and browser chrome are excluded. Only cropped files belong in public/work/noga/.
 
 Noga gallery version 9 adds the customer feedback post (Organic) and four bedding choices (Ad) with their supplied Facebook links. Included alongside the RS poster fix for Vercel deployment via main. All 21 CMS tests passed and both new links and badges were checked on desktop and mobile.
 
 Five existing Noga designs now display the green Organic badge. The content merge adds it to the matching older CMS designs with an empty reach field.
 
-Amr reported EGP 250K in sales and an estimated 10× ROAS for Noga Home. The homepage uses the Noga case study metrics, and the CMS merge updates the matching legacy values. The messaging contacts card sums the Total messaging contacts column across all 38 campaigns in the Meta export for 17 Aug 2025 to 10 Nov 2026. The total is 5,760 and may include the same contact across campaigns.
+Amr updated Noga Home sales to EGP 500K, with approximately 95% personally closed and about EGP 50K spent. The prior 10× ROAS estimate is not attributed to this new total. The homepage uses the Noga case study metrics, and the CMS merge updates the matching legacy values. The messaging contacts card sums the Total messaging contacts column across all 38 campaigns in the Meta export for 17 Aug 2025 to 10 Nov 2026. The total is 5,760 and may include the same contact across campaigns.
 
 The Noga page shows results from 26 Meta campaigns with messaging conversations started as their reported result. The export's reporting dates are 17 Aug 2025 to 10 Nov 2026. These campaigns recorded 4,623 conversations started and EGP 17,871.48 in spend, for EGP 3.87 per conversation. The portfolio displays these figures separately from the existing commercial estimates.
 

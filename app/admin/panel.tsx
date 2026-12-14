@@ -168,6 +168,14 @@ function BrandPage({ slug, content, update, upload, busy, onRemove }: {
                 <Editor field="aleemDesigns" value={content.aleemDesigns as unknown as Value} upload={upload} change={v => update("aleemDesigns", v as unknown as typeof content.aleemDesigns)} />
             </>}
             {slug === "noga" && <>
+                <p className="cms-help">قبل الرفع، اخفِ أسماء العملاء وأرقامهم وعناوينهم وبيانات الحسابات. الصور هتظهر للزوار بعد النشر.</p>
+                {(["nogaMetaScreens", "nogaAdminScreens"] as const).map(key => (
+                    <div key={key}>
+                        <h3>{key === "nogaMetaScreens" ? "صور آخر حملة على Meta" : "صور لوحة تحكم متجر نوجا"}</h3>
+                        <Editor field="images" value={content[key]} upload={upload}
+                            change={v => update(key, v as typeof content[typeof key])} />
+                    </div>
+                ))}
                 <h3>{labels.nogaDesigns}</h3>
                 <DesignEditor field="nogaDesigns" brand="Noga" value={content.nogaDesigns} change={v => update("nogaDesigns", v)} upload={upload} busy={busy} />
             </>}

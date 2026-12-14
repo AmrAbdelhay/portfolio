@@ -8,6 +8,22 @@ import RSGallery from "../../rs-gallery";
 import BrandSocials from "../../brand-socials";
 
 export const dynamic = "force-dynamic";
+function NogaScreens({ id, title, images }: { id: string; title: string; images: { image: string; label: string }[] }) {
+  const screens = images.filter(item => item.image);
+  if (!screens.length) return null;
+  return <section className="shell noga-screens" id={id}>
+    <h2>{title}</h2>
+    <div>{screens.map(({ image, label }, index) => (
+      <figure key={image + index}>
+        <a href={image} target="_blank" rel="noreferrer">
+          <img src={image} alt={label || title + " " + (index + 1)} loading="lazy" />
+        </a>
+        {label && <figcaption dir="auto">{label}</figcaption>}
+      </figure>
+    ))}</div>
+  </section>;
+}
+
 const nogaFeedback = {
   title: "Customer feedback",
   description: "",
@@ -27,14 +43,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { caseStudies, details, aleemDesigns, nogaDesigns, rsWorks, rsDesigns, rsCampaigns, rsContent, brandPlatforms } = await publishedContent();
+  const { caseStudies, details, aleemDesigns, nogaMetaScreens, nogaAdminScreens, nogaDesigns, rsWorks, rsDesigns, rsCampaigns, rsContent, brandPlatforms } = await publishedContent();
   if (!Object.hasOwn(details, slug) || !caseStudies.some(item => item.slug === slug)) notFound();
   const detail = details[slug as keyof typeof details];
   const study = caseStudies.find((item) => item.slug === slug)!;
   return <main className="detail-page" style={{ "--detail-accent": study.accent } as React.CSSProperties}>
     <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link className="detail-back" href="/#work">← All case studies</Link></nav>
     <header className="detail-hero shell"><div className="detail-overline">CASE STUDY / {study.market} / {study.period}</div><div className="detail-hero-row"><div><h1>{study.name}<span>{detail.headline}</span></h1><p>{detail.intro}</p><BrandSocials slug={slug} name={study.name} platforms={brandPlatforms} /></div><img src={study.image} alt={`${study.name} logo`} /></div><div className="detail-tags">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div></header>
-    {study.template !== "rs" && !!study.metrics.length && <section className="detail-metrics shell" aria-label="Selected results">{study.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}{study.template === "noga" && <p>Commercial results reported by the brand owner.</p>}</section>}
+    {study.template !== "rs" && !!study.metrics.length && <section className="detail-metrics shell" aria-label="Selected results">{study.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}{study.template === "noga" && <p>I personally closed about 95% of Noga Home’s sales. Total spending was approximately EGP 50,000. These figures are my estimates, separate from the Meta campaign report below.</p>}</section>}
     {study.template === "noga" && <section className="noga-messaging shell" id="noga-messaging" aria-labelledby="noga-messaging-title">
       <span className="creative-gallery-eyebrow">META ADS · PAID MEDIA</span>
       <h2 id="noga-messaging-title">Messaging campaign results</h2>
@@ -46,6 +62,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <p>Source: Meta Ads Manager export covering 17 Aug 2025 to 10 Nov 2026. Totals are for the 26 campaigns that reported messaging conversations started as their result.</p>
       </div>
     </section>}
+    {study.template === "noga" && <NogaScreens id="noga-meta" title="Meta campaign overview and ad results" images={nogaMetaScreens} />}
     {study.template === "rs" && <><nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">Designs</a>}{!!rsWorks.length && <a href="#rs-creative">Videos</a>}{!!rsCampaigns.length && <a href="#rs-campaigns">Campaign results</a>}{!!rsContent.length && <a href="#rs-content">Content writing</a>}</nav><RSPortfolio designs={rsDesigns} campaigns={rsCampaigns} content={rsContent} />{!!rsWorks.length && <RSGallery works={rsWorks} />}</>}
     <section className="detail-chapters shell"><div className="section-label"><span>01</span> My work at {study.name}</div><div className="detail-chapter-list">{detail.chapters.filter(chapter => study.template !== "rs" || !/^(Sales|Operations) ·/.test(chapter.title)).map(chapter => <article key={chapter.number}><span className="chapter-number">{chapter.number}</span><div><h2>{chapter.title}</h2><p>{chapter.text}</p><small>{chapter.evidence}</small></div></article>)}</div></section>
     {study.template === "rs" && <details className="rs-history shell"><summary>Earlier experience · Sales & operations</summary><div className="detail-chapter-list">{detail.chapters.filter(chapter => /^(Sales|Operations) ·/.test(chapter.title)).map(chapter => <article key={chapter.number}><div><h2>{chapter.title}</h2><p>{chapter.text}</p><small>{chapter.evidence}</small></div></article>)}</div>{!!study.metrics.length && <div className="detail-metrics" aria-label="Earlier sales role results">{study.metrics.map((metric, i) => <div key={i}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}<p>Earlier sales role · Approximate results from the initial three-month period, separate from marketing campaign performance.</p></div>}</details>}
@@ -56,7 +73,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       { id: "noga-short-video", title: "Noga Home short-form video", description: "Short-form video creative for Noga Home.", video: "/work/noga/noga-short-video.mp4", poster: "/work/noga/noga-short-video.jpg" },
     ]} />}
     {study.template === "noga" && <DesignGallery brand="Noga" designs={[nogaFeedback]} feedbackPost="https://www.facebook.com/share/p/1CFnu8tQ7u/" />}
-    {study.template === "noga" && <section className="detail-website shell"><div><span className="section-label"><span>02</span> Website</span><h2>The storefront is part of the story.</h2><p>I designed and developed this storefront for Noga Home. The website is still under development.</p></div><a className="button primary" href="https://noga-home-store.amr743366.workers.dev/" target="_blank" rel="noreferrer">Visit website · In development ↗</a></section>}
+    {study.template === "noga" && <section className="detail-website shell"><div><span className="section-label"><span>02</span> Website</span><h2>The storefront is part of the story.</h2><p>I designed and developed the Noga Home storefront and its admin dashboard. The website is still under development.</p></div><a className="button primary" href="https://noga-home-store.nogahome.workers.dev/" target="_blank" rel="noreferrer">Visit Noga Home ↗</a></section>}
+    {study.template === "noga" && <NogaScreens id="noga-admin" title="Store admin dashboard" images={nogaAdminScreens} />}
     <footer className="detail-footer shell"><Link href="/#work">← Back to all work</Link><span>Amr Ahmed Abdelhay · 2026</span></footer>
   </main>;
 }
