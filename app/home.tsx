@@ -91,8 +91,17 @@ export default function Home({ content }: { content: PortfolioContent }) {
       </section>
 
       <section className="about shell" id="about">
-        <div className="about-copy"><div className="section-label"><span>05</span> About</div><h2>Business thinking.<br />Creative execution.<br /><em>Technical edge.</em></h2><p>{profile.about}</p></div>
-        <div className="stack-panel"><span className="stack-title">TOOLS &amp; CAPABILITIES</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.join(" · ")}</p></div>)}</div>
+        <div className="about-copy"><div className="section-label"><span>05</span> About</div><h2>Business thinking.<br />Creative execution.<br /><em>Technical edge.</em></h2><p>{profile.about}</p>
+          <div className="stack-group">
+            <h3>Certificates</h3>
+            <p>Marketing · Web Design · Photoshop (issued by Adobe)</p>
+          </div>
+          <div className="stack-group">
+            <h3>English</h3>
+            <p>A2 (CEFR, self-assessed)</p>
+          </div>
+        </div>
+        <div className="stack-panel"><span className="stack-title">TOOLS &amp; CAPABILITIES</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.map(item => item === "Flutter" ? "Flutter app development" : item).join(" · ")}</p></div>)}</div>
       </section>
 
       <footer className="footer shell"><p>Open to digital marketing and brand growth roles.</p><h2>Amr Ahmed Abdelhay</h2><div className="footer-links"><a href={`mailto:${email}`}>{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>Download CV ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>

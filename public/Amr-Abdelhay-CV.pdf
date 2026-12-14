@@ -16,38 +16,128 @@ endobj
 endobj
 3 0 obj
 <<
-/Contents 5 0 R
+/Contents 4 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Parent 2 0 R
 /Resources <<
-/Font 6 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+/Font 5 0 R
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
-/Annots [ 10 0 R 11 0 R 12 0 R ]
+/Annots [ 8 0 R 9 0 R 10 0 R ]
 >>
 endobj
 4 0 obj
+[ 14 0 R 15 0 R ]
+endobj
+5 0 obj
 <<
+/F1 6 0 R
+/F1-0 12 0 R
+/F2 7 0 R
+/F2-0 13 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 113.18 723 219.47 736 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072amr743366\100gmail\056com)
+>>
+/P 3 0 R
+>>
+endobj
+9 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 227.63 723 339.34 736 ]
+/Border [ 0 0 0 ]
 /A <<
 /S /URI
 /Type /Action
 /URI (https\072\057\057github\056com\057AmrAbdelhay)
 >>
-/Border [ 0 0 0 ]
-/Rect [ 120 723 280 738 ]
-/Subtype /Link
-/Type /Annot
+/P 3 0 R
 >>
 endobj
-5 0 obj
+10 0 obj
 <<
-/Length 4048
+/Type /Annot
+/Subtype /Link
+/Rect [ 347.5 723 427.53 736 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057noga\055home\055store\056nogahome\056workers\056dev\057)
+>>
+/P 3 0 R
+>>
+endobj
+11 0 obj
+<<
+/Author (anonymous)
+/CreationDate (D\07220261215001220\05302\04700\047)
+/Creator (anonymous)
+/Keywords ()
+/ModDate (D\07220261215001220\05302\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (unspecified)
+/Title (Amr Ahmed Abdelhay \174 Digital Marketing \046 Brand Growth)
+/Trapped /False
+>>
+endobj
+12 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+13 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+14 0 obj
+<<
+/Length 4053
 >>
 stream
+q
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 .090196 .156863 .168627 rg
 BT /F2 28 Tf 33.6 TL ET
@@ -133,109 +223,83 @@ BT 1 0 0 1 50 169 Tm (Meta Ads Manager, Meta Business Suite, Photoshop, Premiere
 BT 1 0 0 1 50 154 Tm (and GitHub.) Tj T* ET
  
 
+Q
+
 endstream
 endobj
-6 0 obj
+15 0 obj
 <<
-/F1 7 0 R
-/F2 8 0 R
+/Length 486
 >>
-endobj
-7 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-8 0 obj
-<<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-9 0 obj
-<<
-/Author (anonymous)
-/CreationDate (D\07220261215001220\05302\04700\047)
-/Creator (anonymous)
-/Keywords ()
-/ModDate (D\07220261215001220\05302\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (unspecified)
-/Title (Amr Ahmed Abdelhay \174 Digital Marketing \046 Brand Growth)
-/Trapped /False
->>
-endobj
-10 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 113.18 723 219.47 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (mailto\072amr743366\100gmail\056com)
->>
-/P 3 0 R
->>
-endobj
-11 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 227.63 723 339.34 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057AmrAbdelhay)
->>
-/P 3 0 R
->>
-endobj
-12 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 347.5 723 427.53 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057noga\055home\055store\056nogahome\056workers\056dev\057)
->>
-/P 3 0 R
->>
+stream
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.066667 0.392157 0.329412 RG
+n
+50 133 m
+545 133 l
+S
+0.066667 0.392157 0.329412 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 50 114 Tm
+(CERTIFICATES \046 LANGUAGE) Tj
+T*
+ET
+0.090196 0.156863 0.168627 rg
+BT
+/F1-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 50 93 Tm
+(Marketing   \057   Web Design   \057   Photoshop \050issued by Adobe\051) Tj
+T*
+ET
+BT
+1 0 0 1 50 74 Tm
+(English\072 A2 \050CEFR\054 self\055assessed\051) Tj
+T*
+ET
+Q
+
+endstream
 endobj
 xref
-0 13
+0 16
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000142 00000 n 
-0000000374 00000 n 
-0000000551 00000 n 
-0000004651 00000 n 
-0000004692 00000 n 
-0000004799 00000 n 
-0000004911 00000 n 
-0000005251 00000 n 
-0000005434 00000 n 
-0000005627 00000 n 
+0000000372 00000 n 
+0000000405 00000 n 
+0000000472 00000 n 
+0000000579 00000 n 
+0000000691 00000 n 
+0000000873 00000 n 
+0000001065 00000 n 
+0000001284 00000 n 
+0000001625 00000 n 
+0000001733 00000 n 
+0000001846 00000 n 
+0000005952 00000 n 
 trailer
 <<
-/Size 13
+/Size 16
 /Root 1 0 R
-/Info 9 0 R
+/Info 11 0 R
 /ID [ <aae4a2f9de7a5ec783d00c881f0292ec> <aae4a2f9de7a5ec783d00c881f0292ec> ]
 >>
 startxref
-5846
+6490
 %%EOF
