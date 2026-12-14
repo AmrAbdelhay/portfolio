@@ -21,7 +21,7 @@ export const contentSchema = z.object({
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
     aleemDesigns: z.array(z.object({ image: url, label: text })).max(200),
     nogaDesigns: z.array(designWork).max(200).default([]),
-    nogaDesignsVersion: z.number().int().min(0).default(8),
+    nogaDesignsVersion: z.number().int().min(0).default(9),
     rsDesignsVersion: z.number().int().min(0).default(1),
     rsWorksVersion: z.number().int().min(0).default(2),
     details: z.record(z.string(), z.object({ headline: text, intro: text, chapters: z.array(chapter) })),
@@ -40,6 +40,12 @@ export const contentSchema = z.object({
     for (const design of value.nogaDesigns) {
         if (!design.designTool && design.images.some(picture => newNogaImages.has(picture.image)))
             design.designTool = "AI";
+    }
+    for (const work of value.rsWorks) {
+        if (!work.poster) {
+            const original = rsWorks.find(item => item.video === work.video);
+            if (original) work.poster = original.poster;
+        }
     }
     const financialAccountant = value.rsWorks.find(work => work.id === "financial-accountant");
     if (financialAccountant) {
@@ -142,10 +148,20 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
     const rsDesigns = designVersion < 1 ? [...cleanDesigns, ...defaultContent.rsDesigns.filter(work => !cleanDesigns.some(existing => existing.images.some(picture => work.images.some(candidate => candidate.image === picture.image))))] : cleanDesigns;
     const nogaVersion = live.nogaDesignsVersion ?? 0;
     const liveNogaDesigns = live.nogaDesigns ?? defaultContent.nogaDesigns;
-    const mergedNogaDesigns = nogaVersion < 5 ? [
-        ...defaultContent.nogaDesigns.filter(work => work.images.some(picture => nogaVersion < (picture.image === "/work/noga/navy-floral-de10.jpg" ? 5 : picture.image === "/work/noga/screen-to-bed-de3.jpg" ? 4 : picture.image === nogaGreenBeddingImage ? 3 : picture.image === nogaBedroomAdImage ? 2 : 1)) && !liveNogaDesigns.some(existing => existing.images.some(picture => work.images.some(candidate => candidate.image === picture.image)))),
-        ...liveNogaDesigns,
-    ] : liveNogaDesigns;
+    const introducedIn: Record<string, number> = {
+        [nogaBedroomAdImage]: 2,
+        [nogaGreenBeddingImage]: 3,
+        "/work/noga/screen-to-bed-de3.jpg": 4,
+        "/work/noga/navy-floral-de10.jpg": 5,
+        "/work/noga/customer-feedback-post.jpg": 9,
+        "/work/noga/four-bedding-choices.jpg": 9,
+    };
+    const existingImages = new Set(liveNogaDesigns.flatMap(work => work.images.map(pic => pic.image)));
+    const additions = defaultContent.nogaDesigns.filter(work =>
+        work.images.some(pic => nogaVersion < (introducedIn[pic.image] ?? 1)) &&
+        !work.images.some(pic => existingImages.has(pic.image))
+    );
+    const mergedNogaDesigns = [...additions, ...liveNogaDesigns];
     const updatedNogaDesigns = nogaVersion < 7 ? mergedNogaDesigns.map(design => {
         if (design.images.some(picture => picture.image === nogaEidAdhaImage))
             return { ...design, url: nogaEidAdhaPost };

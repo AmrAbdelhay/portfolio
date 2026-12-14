@@ -6,13 +6,15 @@ Updated **2026-12-14 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUID
 
 - Repository: https://github.com/AmrAbdelhay/portfolio (public).
 - Current/default branch: `main`.
-- Local redesign based on main at 3befbe4. No release verified for this change.
+- Vercel reported success for f340f00. The subsequent RS poster fix supplies frames from the three remaining videos and fills empty CMS covers by matching the original video path.
 - Existing Vercel project: https://portfolio-amr-215c.vercel.app
 - Portfolio gallery: `/work/noga`, plus RS/Aleem work routes and admin at `/admin`.
 - Home now includes mobile navigation, responsive portrait, case and video shortcuts, and a library filtered to live projects. Placeholder entries stay editable in CMS.
 - Noga and RS design editors support search and reach filters. Clear filters to reorder. Replacing a cover keeps additional slides. Tested with local data only, without remote writes.
 
 ## What the owner last requested
+
+Noga gallery version 9 adds the customer feedback post (Organic) and four bedding choices (Ad) with their supplied Facebook links. Included alongside the RS poster fix for Vercel deployment via main. All 21 CMS tests passed and both new links and badges were checked on desktop and mobile.
 
 Five existing Noga designs now display the green Organic badge. The content merge adds it to the matching older CMS designs with an empty reach field.
 

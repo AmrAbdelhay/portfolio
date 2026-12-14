@@ -209,3 +209,34 @@ test('financial accountant screenshot supplies engagement and repairs older publ
  assert.equal(updated.views,'');
  assert.equal(updated.url,'https://www.facebook.com/reel/1382245969975501');
 });
+
+test('RS covers load for older content without overriding custom posters or replacement videos', async () => {
+  const { access } = await import('node:fs/promises');
+  const legacy = structuredClone(defaultContent);
+  for (const work of legacy.rsWorks) work.poster = '';
+  for (const work of mergePortfolioContent(legacy).rsWorks) {
+    assert.equal(work.poster, work.video.replace(/\.mp4$/, '.jpg'));
+    await access(new URL('../public' + work.poster, import.meta.url));
+  }
+  legacy.rsWorks[0].poster = '/custom.jpg';
+  legacy.rsWorks[1].video = '/replacement.mp4';
+  const works = mergePortfolioContent(legacy).rsWorks;
+  assert.equal(works[0].poster, '/custom.jpg');
+  assert.equal(works[1].poster, '');
+});
+
+test('Noga v9 adds the two linked posts once and respects later removals', () => {
+  const legacy = structuredClone(defaultContent);
+  legacy.nogaDesignsVersion = 8;
+  legacy.nogaDesigns.splice(0, 2);
+  const next = mergePortfolioContent(legacy);
+  assert.equal(next.nogaDesignsVersion, 9);
+  assert.deepEqual(next.nogaDesigns.slice(0, 2).map(d => [d.reach, d.url]), [
+    ['Organic', 'https://www.facebook.com/permalink.php?story_fbid=pfbid02wVLRety4Du6X4bUPp9aKKhmMH8gZKJ8FrRr68Hsi6teBXqNseTx2oXvzSTU9HiXwl&id=61579710984123'],
+    ['Ad', 'https://www.facebook.com/share/p/19LYynmpPh/']
+  ]);
+  assert.deepEqual(next.nogaDesigns.slice(2), legacy.nogaDesigns);
+  assert.deepEqual(mergePortfolioContent(next).nogaDesigns, next.nogaDesigns);
+  next.nogaDesigns.shift();
+  assert.deepEqual(mergePortfolioContent(next).nogaDesigns, next.nogaDesigns);
+});

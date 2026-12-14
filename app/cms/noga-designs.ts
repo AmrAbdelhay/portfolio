@@ -7,6 +7,22 @@ export const nogaEidAdhaPost = "https://www.facebook.com/share/p/1E6pETUaxs/";
 
 export const nogaDesigns = [
   {
+    title: "Noga Home customer feedback",
+    description: "Customer comments on the bedding, fit and service.",
+    url: "https://www.facebook.com/permalink.php?story_fbid=pfbid02wVLRety4Du6X4bUPp9aKKhmMH8gZKJ8FrRr68Hsi6teBXqNseTx2oXvzSTU9HiXwl&id=61579710984123",
+    role: "",
+    reach: "Organic",
+    images: [{ image: "/work/noga/customer-feedback-post.jpg", label: "Customer feedback on Noga Home bedding" }]
+  },
+  {
+    title: "Which bedding would you choose?",
+    description: "A choice of four bedding patterns, labeled A through D.",
+    url: "https://www.facebook.com/share/p/19LYynmpPh/",
+    role: "",
+    reach: "Ad",
+    images: [{ image: "/work/noga/four-bedding-choices.jpg", label: "Four bedding designs with cherries, hearts, patchwork and leaves" }]
+  },
+  {
     "title": "Navy completes your bedroom",
     "description": "Noga Home navy floral pillow creative styled with beige bedding and wood, with the message: أوضتك هادية؟ الكحلي يكمّلها.",
     "url": "https://www.facebook.com/share/p/18XSQtWZkG/",
