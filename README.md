@@ -10,7 +10,7 @@
 
 المستودع: https://github.com/AmrAbdelhay/portfolio — الفرع `main`.
 
-عنوان مشروع Vercel القائم: https://portfolio-amr-215c.vercel.app
+عنوان مشروع Vercel القائم: https://amr-abdelhay.vercel.app
 
 ## تشغيل محلي
 

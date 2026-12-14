@@ -1165,3 +1165,53 @@ button {
 .noga-screens > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .noga-screens img { cursor: zoom-in; width: 100%; max-height: 70vh; object-fit: contain; background: #1a1f1b; border-radius: 12px; }
 .noga-screens figcaption { color: #bdc2b9; margin-top: 10px; overflow-wrap: anywhere; }
+
+.noga-story { padding-block: 48px 24px; }
+.noga-story h2 { font-size: clamp(30px,4vw,54px); line-height: 1.06; letter-spacing: -.045em; margin: 14px 0 24px; }
+.noga-story h3 { font-size: 18px; margin: 12px 0 6px; }
+.noga-story p, .noga-story dl, .noga-story small { color: #bdc2b9; line-height: 1.55; }
+.noga-story p { max-width: 78ch; margin: 0 0 14px; }
+.noga-story a, .noga-story li small, .noga-story summary { color: var(--detail-accent); }
+.noga-story details { border-block: 1px solid var(--line); margin-top: 24px; }
+.noga-story summary { cursor: pointer; padding-block: 18px; font-weight: 600; }
+.noga-ads, .noga-stages, .noga-story ol { display: grid; gap: 16px; padding: 0; margin: 24px 0 14px; grid-template-columns: repeat(4,1fr); }
+.noga-stages { grid-template-columns: repeat(3,1fr); }
+.noga-stages img { width: 100%; height: 190px; object-fit: contain; background: #ffffff06; border-radius: 14px; }
+.noga-ads article { padding: 16px; border: 1px solid var(--line); border-radius: 16px; font-size: 14px; }
+.noga-ads article:first-child { border-color: var(--detail-accent); background: #d9b54a0c; }
+.noga-ads h3 { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
+.noga-ads h3 span { width: 49px; height: 48px; border-radius: 8px; background: url(/work/noga/meta-ads.webp) no-repeat; }
+.noga-ads strong { font-size: 32px; }
+.noga-track { height: 5px; background: #ffffff20; margin: 10px 0 18px; }
+.noga-track div { height: 100%; background: var(--detail-accent); }
+.noga-ads dl { display: grid; grid-template-columns: 1fr auto; margin: 0; gap: 6px; }
+.noga-ads dd { margin: 0; text-align: right; color: white; font-variant-numeric: tabular-nums; }
+.noga-story ol { list-style: none; grid-template-columns: repeat(7,1fr); font-size: 14px; }
+.noga-story li { border-top: 2px solid var(--detail-accent); padding-top: 12px; }
+@media (max-width: 1100px) {
+  .noga-ads, .noga-story ol { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 700px) {
+  .noga-stages, .noga-ads, .noga-story ol { grid-template-columns: 1fr; }
+  .noga-story li { border: 0; border-left: 2px solid var(--detail-accent); padding: 0 0 16px 18px; }
+  .noga-story ol { gap: 0; }
+  .noga-story li h3 { display: inline; margin-left: 10px; }
+  .noga-story li p { margin: 4px 0; }
+}
+.noga-story { scroll-margin-top: 24px; }
+
+/* Recruitment view */
+@media (min-width: 761px) {
+  .hero-portrait:has(img[src="/amr-ahmed-abdelhay.jpeg"]) { aspect-ratio: 4 / 3; }
+}
+.data-note { line-height: 1.7; max-width: 80ch; }
+.data-note a, .copy-samples a { color: var(--lime); }
+.footer-links { flex-wrap: wrap; }
+.development, .copy-samples { margin-top: 56px; }
+.development h2, .copy-samples h2 { font-size: clamp(26px, 3vw, 44px); margin-bottom: 20px; }
+.copy-samples p { line-height: 1.6; color: #bbb; }
+.copy-samples a { display: block; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 22px; }
+.reel-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 22px; margin: 24px 0; }
+.reel-results a { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; line-height: 1.5; }
+.reel-results strong { color: var(--lime); font-size: 24px; }
+.reel-results small { color: #bbb; }

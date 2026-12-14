@@ -14,7 +14,7 @@ Read `README.md`, `docs/HANDOFF.md`, `docs/CONTINUE-AR.md` and `CONTENT-GUIDE.md
 
 - The active public app is **Next.js on Vercel**. Use `npm run dev:local` for Windows preview and `npx next build` for its production build.
 - Vinext/Vite/Cloudflare/Sites source and scripts are legacy/alternative infrastructure retained in the repo. `npm run build` and `npm test` target that legacy build path; do not select them as Vercel build commands or create a second hosting project to continue this one.
-- Existing Vercel project URL: `https://portfolio-amr-215c.vercel.app`. Keep the existing Git integration/environment. A push may trigger deployment; verify the resulting deployment before claiming it is live.
+- Existing Vercel project URL: `https://amr-abdelhay.vercel.app`. Keep the existing Git integration/environment. A push may trigger deployment; verify the resulting deployment before claiming it is live.
 - Supabase holds CMS/admin membership; Cloudinary handles signed uploads. See `ADMIN-SETUP.md` for the existing setup and historical verification.
 
 ## Validation

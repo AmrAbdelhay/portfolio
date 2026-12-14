@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Creative Portfolio",
-  description: "Portfolio of Amr Ahmed Abdelhay — Digital Marketing & Brand Growth Specialist.",
+  title: "Amr Ahmed Abdelhay | Digital Marketing & Brand Growth",
+  description: "Explore Amr’s work in Meta advertising, Arabic content and video for Noga Home, RS and Aleem.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 

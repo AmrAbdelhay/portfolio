@@ -1,13 +1,17 @@
 # Amr Portfolio — handoff / حالة المشروع
 
-Updated **2026-12-14 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUIDE.md` and `ADMIN-SETUP.md`.
+Updated **2026-12-15 (Africa/Cairo)**. Read alongside `AGENTS.md`, `CONTENT-GUIDE.md` and `ADMIN-SETUP.md`.
+
+Recruitment update (15 December 2026). Production is https://amr-abdelhay.vercel.app (verified anonymous home and 401 admin content before push). The older portfolio-amr-215c alias requires sign-in. No protection changes. CV PDF uses portfolio data only. Awaiting public contact details, replacement portrait and app screenshots. Removed the unverified delivery rate from home. CMS tests, type check, Next build, local 390/1280 checks and playback of seven videos passed.
+
+Noga update on base e04da44 adds the brand journey, #noga-testing and #noga-journey in app/noga-story.tsx. The comparison and thumbnail positions use public/work/noga/meta-ads.webp directly. Keep the four rows in screenshot order and review them if replacing that asset. The report cannot establish budget-change impact or ad-level sales. Checked at 390 and 1280 px. No CMS writes.
 
 ## Locations and current source
 
 - Repository: https://github.com/AmrAbdelhay/portfolio (public).
 - Current/default branch: `main`.
 - Vercel reported success for f340f00. The subsequent RS poster fix supplies frames from the three remaining videos and fills empty CMS covers by matching the original video path.
-- Existing Vercel project: https://portfolio-amr-215c.vercel.app
+- Existing Vercel project: https://amr-abdelhay.vercel.app
 - Portfolio gallery: `/work/noga`, plus RS/Aleem work routes and admin at `/admin`.
 - Home now includes mobile navigation, responsive portrait, case and video shortcuts, and a library filtered to live projects. Placeholder entries stay editable in CMS.
 - Noga and RS design editors support search and reach filters. Clear filters to reorder. Replacing a cover keeps additional slides. Tested with local data only, without remote writes.
