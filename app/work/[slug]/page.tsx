@@ -120,6 +120,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <NogaScreens id="noga-admin" title={t("Store admin dashboard")} images={nogaAdminScreens.map(item => ({ ...item, label: t(item.label) }))} />
       </details>}
     </>}
-    <footer className="detail-footer shell"><Link href="/#work">{t("← Back to all work")}</Link><span>Amr Ahmed Abdelhay · 2026</span></footer>
+    <footer className="detail-footer shell"><Link href="/#work">{t("← Back to all work")}</Link><Link href="/#contact">{t("Contact Amr")}</Link><a href="/Amr-Abdelhay-CV.pdf" download>{t("Download CV ↓")}</a></footer>
   </main>;
 }

@@ -123,7 +123,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="about-copy"><div className="section-label"><span>05</span> {t("About")}</div><h2>{t("Business thinking.")}<br />{t("Creative execution.")}<br /><em>{t("Technical edge.")}</em></h2><p>{t(profile.about)}</p>
           <div className="stack-group">
             <h3>{t("Certificates")}</h3>
-            <p>Marketing · Web Design · Photoshop (issued by Adobe)</p>
+            <p>{t("Marketing · Web Design · Photoshop (issued by Adobe)")}</p>
           </div>
           <div className="stack-group">
             <h3>{t("English")}</h3>
@@ -133,7 +133,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="stack-panel"><span className="stack-title">{t("TOOLS & CAPABILITIES")}</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.map(item => item === "Flutter" ? "Flutter app development" : item).join(" · ")}</p></div>)}</div>
       </section>
 
-      <footer className="footer shell"><p>{t("Open to digital marketing and brand growth roles.")}</p><h2>{t("Amr Ahmed Abdelhay")}</h2><div className="footer-links"><a href={gmail} onClick={openContact} aria-haspopup="dialog">{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>{t("Download CV ↓")}</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">{t("Back to top ↑")}</a></div><div className="footer-bottom"><span>{t(profile.name)}</span><span>{t("© 2026 · Cairo, Egypt")}</span></div></footer>
+      <footer id="contact" className="footer shell"><p>{t("Open to digital marketing and brand growth roles.")}</p><h2>{t("Amr Ahmed Abdelhay")}</h2><div className="footer-links"><a href={gmail} onClick={openContact} aria-haspopup="dialog">{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>{t("Download CV ↓")}</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">{t("Back to top ↑")}</a></div><div className="footer-bottom"><span>{t(profile.name)}</span><span>{t("© 2026 · Cairo, Egypt")}</span></div></footer>
       <dialog className="contact-dialog" ref={contact} aria-labelledby="contact-heading">
         <form method="dialog"><button aria-label="Close">×</button></form>
         <h2 id="contact-heading">{t("Email me")}</h2>
@@ -156,10 +156,18 @@ function ProjectGrid({ items }: { items: PortfolioContent["projects"] }) {
           {items.map((project) => {
             const paid = project.title === "Noga Paid Growth" && project.link === "/work/noga";
             const image = project.image || (paid ? "/work/noga/meta-campaigns.webp" : project.title === "Noga Home Store" ? "/work/noga/store-overview.webp" : "");
+            if (!image && project.link?.startsWith("https://github.com/")) {
+              return <a className="project-card code-project" key={project.title} href={project.link} target="_blank" rel="noreferrer">
+                <div className="project-info">
+                  <div><h3>{project.title}</h3><p>{t(project.description)}</p></div>
+                  <span dir="ltr">GitHub ↗</span>
+                </div>
+              </a>;
+            }
             return (
-            <article className="project-card" key={project.title}>
+            <article className={project.title === "Noga Home Store" ? "project-card store-project" : "project-card"} key={project.title}>
               <div className={`project-thumb tone-${project.tone} ${image ? "has-image" : ""}`} style={image ? { backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.68)), url(${image})` } : undefined}><span>{project.category}</span><div className="thumb-title">{project.short}</div></div>
-              <div className="project-info"><div><h3>{project.title}</h3><p>{t(project.description)}</p></div>{project.link ? <a href={paid ? "/work/noga#noga-messaging" : project.link} target={project.link.startsWith("/") ? undefined : "_blank"} rel="noreferrer" aria-label={`Open ${project.title}`}>↗</a> : <span className="coming">Coming soon</span>}</div>
+              <div className="project-info"><div><h3>{project.title}</h3><p>{t(project.description)}</p></div>{project.link ? <a href={paid ? "/work/noga#noga-meta" : project.link} target={project.link.startsWith("/") ? undefined : "_blank"} rel="noreferrer" aria-label={`Open ${project.title}`}>↗</a> : <span className="coming">Coming soon</span>}</div>
             </article>
           );})}
         </div>

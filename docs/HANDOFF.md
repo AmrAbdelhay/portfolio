@@ -87,3 +87,5 @@ Email me and footer email now open a native dialog with Gmail compose, mailto an
 Noga recruitment layout supersedes the earlier journey and four-ad comparison. Show three results, designs, videos, both Meta screenshots inline (#noga-meta) and the store. Feedback and dashboard are expandable. Preserve original assets and links. Checked locally at 390 and 1280 px.
 
 Public language switch in app/language.tsx sets portfolio_lang (English default). Server layout and case pages read it with app/locale.ts. Cairo is bundled locally. Add exact English-to-Arabic translations to app/translations.ts when CMS copy changes. Keep brand names, technical terms and badges in English. No changes to stored CMS content or the English CV.
+
+Recruitment review (15 Dec 2026). Image-free GitHub projects now use compact links. Paid growth opens #noga-meta. Case footers link to contact and CV. Checked 390/1280 in both languages, CMS tests (23), TypeScript and Next build. No CMS writes.

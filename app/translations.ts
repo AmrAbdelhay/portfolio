@@ -11,6 +11,8 @@ const arabic: Record<string, string> = {
   "Financial Accountant Workshop · Part 2": "ورشة المحاسب المالي · الجزء الثاني",
   "Graduation": "حفل التخرج",
   "Work": "أعمالي",
+  "Contact Amr": "تواصل مع عمرو",
+  "Marketing · Web Design · Photoshop (issued by Adobe)": "التسويق · تصميم المواقع · Photoshop (صادرة عن Adobe)",
   "Library": "المكتبة",
   "Experience": "الخبرة",
   "About": "عنّي",

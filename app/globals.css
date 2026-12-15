@@ -1280,3 +1280,13 @@ html[lang="ar"] .nav-links a { font-size: 14px; }
   html[lang="ar"] .hero-actions .button { font-size: 13px; }
   html[lang="ar"] .nav { gap: 4px; }
 }
+
+.code-project { display: grid; align-items: center; }
+.code-project .project-info { padding: 12px 6px; gap: 12px; flex-wrap: wrap; }
+.code-project span { color: var(--lime); font-size: 14px; }
+.project-card { position: relative; }
+.project-info a::after { content: ""; position: absolute; inset: 0; }
+.project-info p { color: #afb5aa; font-size: 14px; }
+@media (min-width: 961px) {
+  .store-project:has(+ .code-project) { grid-row: span 3; }
+}
