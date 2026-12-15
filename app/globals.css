@@ -1215,3 +1215,21 @@ button {
 .reel-results a { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; line-height: 1.5; }
 .reel-results strong { color: var(--lime); font-size: 24px; }
 .reel-results small { color: #bbb; }
+
+.contact-dialog {
+  margin: auto;
+  width: min(390px, 92vw);
+  padding: 28px 24px 18px;
+  background: #161917;
+  color: white;
+  border: 1px solid #444940;
+  border-radius: 18px;
+}
+.contact-dialog::backdrop { background: rgb(0 0 0 / 72%); }
+.contact-dialog form { float: right; }
+.contact-dialog button { cursor: pointer; }
+.contact-dialog form button { background: transparent; border: none; color: white; font-size: 28px; width: 40px; height: 40px; }
+.contact-dialog h2 { line-height: 40px; font-size: 30px; }
+.contact-dialog input { margin: 16px 0; width: 100%; background: transparent; border: 0; color: white; font-size: 17px; }
+.contact-dialog .button { width: 100%; margin-top: 8px; }
+.contact-dialog [role=status] { min-height: 20px; margin-top: 12px; color: var(--lime); font-size: 14px; text-align: center; }

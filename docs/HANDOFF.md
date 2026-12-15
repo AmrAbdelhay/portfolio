@@ -81,3 +81,5 @@ Clone/pull moves source/public assets, not Supabase content, Cloudinary credenti
 ## Starter prompt for another model
 
 > ده البورتفوليو الشخصي لعمرو. اقرأ AGENTS.md وREADME.md وdocs/HANDOFF.md وCONTENT-GUIDE.md. شغّل نسخة Next محليًا؛ الموقع الحالي على Vercel، مش مسار Sites/Vinext القديم. حافظ على AI labels للتصميمات الأربعة وروابط البوستات والأرقام الحقيقية. لا تعيد تهيئة Supabase أو تغيير الحسابات والأسرار. المطلوب الجديد: [اكتبه هنا].
+
+Email me and footer email now open a native dialog with Gmail compose, mailto and copy/manual selection. Verified both entry points at 390 and 1280 px with simulated clipboard success and denial.

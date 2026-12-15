@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type MouseEvent } from "react";
 import type { PortfolioContent } from "./cms/content";
 
 
@@ -9,6 +9,29 @@ export default function Home({ content }: { content: PortfolioContent }) {
   const { caseStudies, experience, projects, services, stack, profile } = content;
   const nogaMetrics = caseStudies.find(study => study.slug === "noga")?.metrics ?? [];
   const email = "amr743366@gmail.com";
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+  const contact = useRef<HTMLDialogElement>(null);
+  const address = useRef<HTMLInputElement>(null);
+  const [copyStatus, setCopyStatus] = useState("");
+
+  function openContact(event: MouseEvent<HTMLAnchorElement>) {
+    if (!contact.current?.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    setCopyStatus("");
+    contact.current.showModal();
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus("Email copied");
+    } catch {
+      address.current?.focus();
+      address.current?.select();
+      setCopyStatus("Select the address above and copy it manually.");
+    }
+  }
+
   const revenue = nogaMetrics.find(metric => metric.label === "Sales revenue")?.value;
   const [activeFilter, setActiveFilter] = useState("All");
   const filters = ["All", ...new Set(projects.filter(p => p.status === "live").map(p => p.category))];
@@ -31,7 +54,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="hero-bottom reveal delay-2">
           <p>I&apos;m <strong>{profile.name}</strong>, a {profile.title} {profile.intro}
             {revenue && <> I founded Noga Home and grew it to <strong>{revenue} in sales</strong> while managing campaigns and selling directly to customers.</>}</p>
-          <div className="hero-actions"><a className="button primary" href="#work">Explore my work <span>↓</span></a><a className="button ghost" href={`mailto:${email}`}>Email me ↗</a></div>
+          <div className="hero-actions"><a className="button primary" href="#work">Explore my work <span>↓</span></a><a className="button ghost" href={gmail} onClick={openContact} aria-haspopup="dialog">Email me ↗</a></div>
         </div>
         <div className="hero-portrait">
           <img src={profile.portrait} alt={profile.name} />
@@ -104,7 +127,16 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="stack-panel"><span className="stack-title">TOOLS &amp; CAPABILITIES</span>{stack.map((group) => <div className="stack-group" key={group.name}><h3>{group.name}</h3><p>{group.items.map(item => item === "Flutter" ? "Flutter app development" : item).join(" · ")}</p></div>)}</div>
       </section>
 
-      <footer className="footer shell"><p>Open to digital marketing and brand growth roles.</p><h2>Amr Ahmed Abdelhay</h2><div className="footer-links"><a href={`mailto:${email}`}>{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>Download CV ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
+      <footer className="footer shell"><p>Open to digital marketing and brand growth roles.</p><h2>Amr Ahmed Abdelhay</h2><div className="footer-links"><a href={gmail} onClick={openContact} aria-haspopup="dialog">{email}</a><a href="/Amr-Abdelhay-CV.pdf" download>Download CV ↓</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">Back to top ↑</a></div><div className="footer-bottom"><span>{profile.name}</span><span>© 2026 · Cairo, Egypt</span></div></footer>
+      <dialog className="contact-dialog" ref={contact} aria-labelledby="contact-heading">
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <h2 id="contact-heading">Email me</h2>
+        <input ref={address} aria-label="Email address" readOnly value={email} onClick={e => e.currentTarget.select()} />
+        <button type="button" className="button primary" onClick={copyEmail}>Copy email</button>
+        <a className="button ghost" href={gmail} target="_blank" rel="noreferrer">Open Gmail ↗</a>
+        <a className="button ghost" href={`mailto:${email}`}>Use my email app ↗</a>
+        <div role="status">{copyStatus}</div>
+      </dialog>
     </main>
   );
 }
