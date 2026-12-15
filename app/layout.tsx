@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/cairo";
+import { ArabicProvider } from "./language";
+import { isArabic } from "./locale";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,6 +10,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const ar = await isArabic();
+  return <html lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"}><body><ArabicProvider value={ar}>{children}</ArabicProvider></body></html>;
 }

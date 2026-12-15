@@ -85,3 +85,5 @@ Clone/pull moves source/public assets, not Supabase content, Cloudinary credenti
 Email me and footer email now open a native dialog with Gmail compose, mailto and copy/manual selection. Verified both entry points at 390 and 1280 px with simulated clipboard success and denial.
 
 Noga recruitment layout supersedes the earlier journey and four-ad comparison. Show three results, designs, videos, both Meta screenshots inline (#noga-meta) and the store. Feedback and dashboard are expandable. Preserve original assets and links. Checked locally at 390 and 1280 px.
+
+Public language switch in app/language.tsx sets portfolio_lang (English default). Server layout and case pages read it with app/locale.ts. Cairo is bundled locally. Add exact English-to-Arabic translations to app/translations.ts when CMS copy changes. Keep brand names, technical terms and badges in English. No changes to stored CMS content or the English CV.

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "./language";
 import { useEffect, useRef, useState } from "react";
 import type { PortfolioContent } from "./cms/content";
 import { rsDesignReach } from "./cms/rs-designs";
@@ -18,6 +19,7 @@ function Pictures({ images, title }: { images: Picture[]; title: string }) {
     </dialog></>;
 }
 export function DesignGallery({ brand, designs, feedbackPost }: { brand: string; designs: PortfolioContent["rsDesigns"]; feedbackPost?: string }) {
+  const t = useTranslation();
   const pictures = designs.flatMap(work => work.images.map(image => ({ image: image.image, label: image.label || work.title, url: work.url || image.image, designTool: work.designTool, reach: work.reach }))).filter(image => image.image);
   const rail = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
@@ -59,8 +61,8 @@ export function DesignGallery({ brand, designs, feedbackPost }: { brand: string;
   const intro = feedbackPost ? "Messages shared by Noga Home customers. Select a card to read it in full." : brand === "Aleem" ? "Arabic social designs for courses and business education. Select a design to see it in full." : brand === "Noga" ? "Product and campaign visuals for Noga Home. Select a design to see it in full." : "Content written and visuals designed by me. Select a design to view its original Facebook post.";
   const galleryLabel = feedbackPost ? "Noga Home customer feedback" : `${brand} design gallery`;
   return <section className="creative-gallery shell" id={feedbackPost ? "noga-feedback" : slug === "aleem" ? "aleem-gallery" : `${slug}-designs`}>
-    <div className="creative-gallery-heading"><div><span className="creative-gallery-eyebrow">{feedbackPost ? "NOGA HOME" : `${brand.toUpperCase()} · SELECTED CREATIVE`}</span><h2>{heading}</h2><p>{intro}</p>
-      {feedbackPost && <div className="feedback-actions"><a className="button primary" href={feedbackPost} target="_blank" rel="noreferrer">View feedback post on Facebook ↗</a><button className="button" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Resume scrolling" : "Pause scrolling"}</button></div>}
+    <div className="creative-gallery-heading"><div><span className="creative-gallery-eyebrow">{feedbackPost ? "NOGA HOME" : `${brand.toUpperCase()} · SELECTED CREATIVE`}</span><h2>{t(heading)}</h2><p>{t(intro)}</p>
+      {feedbackPost && <div className="feedback-actions"><a className="button primary" href={feedbackPost} target="_blank" rel="noreferrer">{t("View feedback post on Facebook ↗")}</a><button className="button" type="button" onClick={() => setPaused(value => !value)}>{t(paused ? "Resume scrolling" : "Pause scrolling")}</button></div>}
     </div><span className="creative-gallery-count">01 — {String(pictures.length).padStart(2, "0")}</span></div>
     <div className="creative-gallery-window" ref={rail} tabIndex={0} aria-label={galleryLabel} onMouseEnter={() => { held.current = true; }} onMouseLeave={() => { held.current = false; }} onFocusCapture={() => { held.current = true; }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) held.current = false; }} onPointerDown={event => { if (event.pointerType !== "mouse" || event.button !== 0) return; drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft, moved: false }; suppressClick.current = false; }} onPointerMove={event => { const start = drag.current; if (!start) return; if (Math.abs(event.clientX - start.x) > 5) { start.moved = true; suppressClick.current = true; event.currentTarget.setPointerCapture(event.pointerId); event.currentTarget.scrollLeft = start.left - (event.clientX - start.x); } }} onPointerUp={() => { drag.current = null; pauseUntil.current = performance.now() + 2500; }} onPointerCancel={() => { drag.current = null; }} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }} onDragStart={event => event.preventDefault()}>
       <div className="creative-gallery-track">
@@ -70,14 +72,15 @@ export function DesignGallery({ brand, designs, feedbackPost }: { brand: string;
         })}
       </div>
     </div>
-    <p className="creative-gallery-tip">Auto-scroll · Hover to pause · Drag or use your mouse wheel to browse</p>
+    <p className="creative-gallery-tip">{t("Auto-scroll · Hover to pause · Drag or use your mouse wheel to browse")}</p>
   </section>;
 }
 
 export default function RSPortfolio({ designs, campaigns, content }: { designs: PortfolioContent["rsDesigns"]; campaigns: PortfolioContent["rsCampaigns"]; content: PortfolioContent["rsContent"] }) {
+  const t = useTranslation();
   return <>
     <DesignGallery brand="RS" designs={designs} />
-    {!!campaigns.length && <section className="rs-section shell" id="rs-campaigns"><span className="section-label">PAID MEDIA / RS</span><h2>Campaigns & results.</h2><div className="rs-portfolio-grid">{campaigns.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><h3 dir="auto">{work.title}</h3><small>{work.period}</small><p dir="auto">{work.description}</p>{work.objective && <p dir="auto">Objective / {work.objective}</p>}{work.role && <small dir="auto">My role / {work.role}</small>}<dl className="rs-result-grid">{work.metrics.filter(m => m.value).map((m, n) => <div key={n}><dt dir="auto">{m.label}</dt><dd dir="auto">{m.value}</dd></div>)}</dl>{work.note && <p dir="auto">{work.note}</p>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>}
-    {!!content.length && <section className="rs-section shell" id="rs-content"><span className="section-label">CONTENT / RS</span><h2>The words behind the work.</h2><div className="rs-portfolio-grid">{content.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><small dir="auto">{work.format}</small><h3 dir="auto">{work.title}</h3><p dir="auto">{work.description}</p>{work.role && <small dir="auto">My role / {work.role}</small>}{work.text && <div className="rs-written-content" dir="auto">{work.text}</div>}{work.url && <a href={work.url} target="_blank" rel="noreferrer">View related work ↗</a>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>}
+    {!!campaigns.length && <section className="rs-section shell" id="rs-campaigns"><span className="section-label">PAID MEDIA / RS</span><h2>{t("Campaigns & results.")}</h2><div className="rs-portfolio-grid">{campaigns.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><h3 dir="auto">{t(work.title)}</h3><small>{work.period}</small><p dir="auto">{t(work.description)}</p>{work.objective && <p dir="auto">Objective / {work.objective}</p>}{work.role && <small dir="auto">My role / {work.role}</small>}<dl className="rs-result-grid">{work.metrics.filter(m => m.value).map((m, n) => <div key={n}><dt dir="auto">{m.label}</dt><dd dir="auto">{m.value}</dd></div>)}</dl>{work.note && <p dir="auto">{t(work.note)}</p>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>}
+    {!!content.length && <section className="rs-section shell" id="rs-content"><span className="section-label">CONTENT / RS</span><h2>{t("The words behind the work.")}</h2><div className="rs-portfolio-grid">{content.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><small dir="auto">{work.format}</small><h3 dir="auto">{t(work.title)}</h3><p dir="auto">{t(work.description)}</p>{work.role && <small dir="auto">My role / {work.role}</small>}{work.text && <div className="rs-written-content" dir="auto">{work.text}</div>}{work.url && <a href={work.url} target="_blank" rel="noreferrer">{t("View related work ↗")}</a>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>}
   </>;
 }
