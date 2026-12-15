@@ -83,3 +83,5 @@ Clone/pull moves source/public assets, not Supabase content, Cloudinary credenti
 > ده البورتفوليو الشخصي لعمرو. اقرأ AGENTS.md وREADME.md وdocs/HANDOFF.md وCONTENT-GUIDE.md. شغّل نسخة Next محليًا؛ الموقع الحالي على Vercel، مش مسار Sites/Vinext القديم. حافظ على AI labels للتصميمات الأربعة وروابط البوستات والأرقام الحقيقية. لا تعيد تهيئة Supabase أو تغيير الحسابات والأسرار. المطلوب الجديد: [اكتبه هنا].
 
 Email me and footer email now open a native dialog with Gmail compose, mailto and copy/manual selection. Verified both entry points at 390 and 1280 px with simulated clipboard success and denial.
+
+Noga recruitment layout supersedes the earlier journey and four-ad comparison. Show three results, designs, videos, both Meta screenshots inline (#noga-meta) and the store. Feedback and dashboard are expandable. Preserve original assets and links. Checked locally at 390 and 1280 px.
