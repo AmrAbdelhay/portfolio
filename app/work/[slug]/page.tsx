@@ -1,7 +1,8 @@
 import { isArabic } from "../../locale";
 import { translator } from "../../translations";
 import { LanguageSwitch } from "../../language";
-import { Count, InteractionSound } from "../../interaction";
+import { Count } from "../../interaction";
+import { rsPerformance } from "../../performance";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -54,9 +55,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const study = caseStudies.find((item) => item.slug === slug)!;
   const t = translator(await isArabic());
   const noga = study.template === "noga";
+  const rsResults = rsPerformance(study.metrics);
   const sales = study.metrics.find(metric => metric.label === "Sales revenue");
   return <main className={noga ? "detail-page noga-brief" : "detail-page"} style={{ "--detail-accent": study.accent } as React.CSSProperties}>
-    <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link className="detail-back" href="/#work">{t("← All case studies")}</Link><LanguageSwitch /><InteractionSound /></nav>
+    <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link className="detail-back" href="/#work">{t("← All case studies")}</Link><LanguageSwitch /></nav>
     {noga ? <>
       <header className="detail-hero shell" id="noga-journey">
         <div className="detail-overline">{t(study.market)} · {t(study.period)}</div>
@@ -82,9 +84,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     <header className="detail-hero shell"><div className="detail-overline">CASE STUDY / {t(study.market)} / {t(study.period)}</div><div className="detail-hero-row"><div><h1>{study.name}<span>{t(detail.headline)}</span></h1><p>{t(detail.intro)}</p><BrandSocials slug={slug} name={study.name} platforms={brandPlatforms} /></div><img src={study.image} alt={`${study.name} logo`} /></div><div className="detail-tags">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div></header>
       {study.template !== "rs" && !!study.metrics.length && <section className="detail-metrics shell" aria-label="Selected results">{study.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{t(metric.label)}</span></div>)}</section>}
     </>}
-    {study.template === "rs" && <><nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
+    {study.template === "rs" && <>{rsResults.metrics.length > 0 && <section className="detail-metrics shell" aria-label={t("Media buying results")}>{rsResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}<p>{t("Reported sales and advertising spend for RS.")}</p></section>}<nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
       <div className="shell"><div className="reel-results">
-        {study.metrics.filter(metric => metric.label === "Reported sales achieved").map(metric => <article className="rs-sales-result" key={metric.label}><Count value={metric.value} /><small>{t(metric.label)}</small></article>)}
         {rsWorks.filter(work => work.views && work.badge && work.role && work.url).slice(0,2).map(work =>
           <a key={work.id} href={work.url} target="_blank" rel="noreferrer">
             <Count value={work.views} /><small>{t(`Reel views · ${work.badge}`)}</small>

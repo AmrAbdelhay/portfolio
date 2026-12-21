@@ -176,7 +176,7 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
     updateScrollProgress();
     const click = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
-      const control = event.target.closest<HTMLElement>("main a, main button, main summary");
+      const control = event.target.closest<HTMLElement>("main a, main button, main summary, .audio-controls button");
       if (!control || control.closest("[disabled]")) return;
       if (!control.closest(".audio-controls")) {
         if (soundRequested.current) playClick();
@@ -233,7 +233,7 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  return <AudioControls.Provider value={{ sound, music, musicReady, toggleSound, toggleMusic }}>{children}<audio ref={track} preload="none" aria-hidden="true" hidden /></AudioControls.Provider>;
+  return <AudioControls.Provider value={{ sound, music, musicReady, toggleSound, toggleMusic }}>{children}{!pathname.startsWith("/admin") && <InteractionSound />}<audio ref={track} preload="none" aria-hidden="true" hidden /></AudioControls.Provider>;
 }
 
 export function InteractionSound() {

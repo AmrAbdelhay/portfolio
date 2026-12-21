@@ -17,7 +17,7 @@ export const contentSchema = z.object({
     services: z.array(text).max(50),
     caseStudies: z.array(z.object({ name: text.min(1), slug: z.string().regex(/^[a-z0-9-]+$/), monogram: text, image: url, market: text, period: text, role: text, summary: text, tags: z.array(text), accent: z.string().regex(/^#[0-9a-fA-F]{6}$/), assetHint: text, metrics: z.array(metric).default([]), template: z.enum(["standard", "noga", "rs", "aleem"]).optional() }).transform(brand => ({ ...brand, template: brand.template ?? (brand.slug === "noga" || brand.slug === "rs" || brand.slug === "aleem" ? brand.slug : "standard") }))).max(50),
     projects: z.array(z.object({ title: text, short: text, image: url, category: text, description: text, tone: z.enum(["lime", "blue", "orange", "cyan", "violet", "rose", "navy", "gold"]), status: z.enum(["live", "placeholder"]), link: url.default("") })).max(200),
-    resultsVersion: z.number().int().min(0).default(1),
+    resultsVersion: z.number().int().min(0).default(2),
     experienceVersion: z.number().int().min(0).default(1),
     experience: z.array(z.object({ period: text, role: text, company: text, description: text })).max(50),
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
@@ -214,8 +214,13 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
         revenue: { value: "EGP 600K", label: "Sales revenue" },
     };
     const caseStudies = (live.caseStudies ?? defaultContent.caseStudies).map(study => {
-        if (study.slug === "rs" && (live.resultsVersion ?? 0) < 1 && !study.metrics?.some(metric => metric.label === "Reported sales achieved")) {
-            return { ...study, metrics: [...(study.metrics ?? []), { value: "~EGP 500K", label: "Reported sales achieved" }] };
+        if (study.slug === "rs" && (live.resultsVersion ?? 0) < 2) {
+            const metrics = [...(study.metrics ?? [])];
+            const defaults = defaultContent.caseStudies.find(item => item.slug === "rs")!.metrics;
+            for (const label of ["Reported sales achieved", "Reported ad spend"]) {
+                if (!metrics.some(metric => metric.label === label)) metrics.push(defaults.find(metric => metric.label === label)!);
+            }
+            return { ...study, metrics };
         }
         if (study.slug !== "noga" || !study.metrics)
             return study;

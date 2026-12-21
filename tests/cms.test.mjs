@@ -113,7 +113,7 @@ test('RS legacy documents gain galleries without losing existing videos and resu
  delete legacy.rsDesigns;delete legacy.rsCampaigns;delete legacy.rsContent;
  const parsed=contentSchema.parse(legacy);
  assert.deepEqual(parsed.rsDesigns,[]);assert.deepEqual(parsed.rsCampaigns,[]);assert.deepEqual(parsed.rsContent,[]);
- assert.equal(parsed.rsWorks.length,5);assert.equal(parsed.caseStudies.find(b=>b.template==='rs').metrics.length,3);
+ assert.equal(parsed.rsWorks.length,5);assert.equal(parsed.caseStudies.find(b=>b.template==='rs').metrics.length,4);
  for(const section of ['rsDesigns','rsCampaigns','rsContent']) {
   parsed[section].push(newItem(section,[]));
   assert.equal(contentSchema.safeParse(parsed).success,true);
@@ -281,10 +281,26 @@ test('latest reported sales figures upgrade old published documents once', () =>
   const old = structuredClone(defaultContent);
   delete old.resultsVersion;
   const rs = old.caseStudies.find(item => item.slug === 'rs');
-  rs.metrics = rs.metrics.filter(metric => metric.label !== 'Reported sales achieved');
+  rs.metrics = rs.metrics.filter(metric => !['Reported sales achieved', 'Reported ad spend'].includes(metric.label));
   old.caseStudies.find(item => item.slug === 'noga').metrics.find(metric => metric.label === 'Sales revenue').value = 'EGP 500K';
   const updated = mergePortfolioContent(old);
   assert.equal(updated.caseStudies.find(item => item.slug === 'rs').metrics.find(metric => metric.label === 'Reported sales achieved').value, '~EGP 500K');
+  assert.equal(updated.caseStudies.find(item => item.slug === 'rs').metrics.find(metric => metric.label === 'Reported ad spend').value, '~EGP 50K');
   assert.equal(updated.caseStudies.find(item => item.slug === 'noga').metrics.find(metric => metric.label === 'Sales revenue').value, 'EGP 600K');
   assert.deepEqual(mergePortfolioContent(updated).caseStudies, updated.caseStudies);
+});
+
+test('RS media buying spend upgrades version-one results and calculates the sales-to-spend ratio', async () => {
+  const { rsPerformance } = await import('../app/performance.ts');
+  const legacy = structuredClone(defaultContent);
+  legacy.resultsVersion = 1;
+  const rs = legacy.caseStudies.find(item => item.slug === 'rs');
+  rs.metrics = rs.metrics.filter(metric => metric.label !== 'Reported ad spend');
+  const updated = mergePortfolioContent(legacy);
+  const metrics = updated.caseStudies.find(item => item.slug === 'rs').metrics;
+  const result = rsPerformance(metrics);
+  assert.deepEqual(result.metrics.map(metric => metric.value), ['~EGP 500K', '~EGP 50K', '~10×']);
+  assert.equal(result.salesValue, 500000);
+  assert.equal(result.spendValue, 50000);
+  assert.deepEqual(rsPerformance(metrics.filter(metric => metric.label !== 'Reported ad spend')).metrics.map(metric => metric.value), ['~EGP 500K']);
 });

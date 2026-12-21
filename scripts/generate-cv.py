@@ -71,7 +71,7 @@ role("Noga Home / Founder & Brand Growth Lead", "2025 - Present", [
 ])
 role("RS / Digital Marketing & Brand Growth Specialist", "Jul 2024 - Present", [
     "Worked as a media buyer on paid campaigns for financial accountant and tax workshops. Produced Arabic copy, social designs, photography, video edits and performance reports.",
-    "Filmed and edited a student testimonial and wrote its caption. The reel reached <b>742K views (organic + paid)</b>. Wrote the caption for a cash flow workshop reel that reached <b>124K organic views</b>. Reported RS sales achieved: <b>EGP 500K</b>."
+    "Filmed and edited a student testimonial and wrote its caption. The reel reached <b>742K views (organic + paid)</b>. Wrote the caption for a cash flow workshop reel that reached <b>124K organic views</b>. Reported RS sales of <b>EGP 500K</b> with <b>EGP 50K</b> in ad spend (~10x sales to spend)."
 ])
 role("Ninja / Content & E-commerce", "Selected work", [
     "Created brand content and built an e-commerce website using EasyOrder."

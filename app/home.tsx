@@ -4,7 +4,6 @@ import { useTranslation, LanguageSwitch, Arabic } from "./language";
 
 import { useContext, useRef, useState, type MouseEvent } from "react";
 import Results from "./results";
-import { InteractionSound } from "./interaction";
 import type { PortfolioContent } from "./cms/content";
 
 
@@ -45,7 +44,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <a className="brand-mark" href="#" aria-label="Amr Ahmed Abdelhay, home">AA</a>
         <div className="nav-links"><a href="#work">{t("Work")}</a><a href="#library">{t("Development")}</a><a href="#experience">{t("Experience")}</a><a href="#about">{t("About")}</a></div>
         <a className="nav-cta" href="/Amr-Abdelhay-CV.pdf" download>{t("Download CV")} <span aria-hidden="true">↓</span></a>
-        <LanguageSwitch /><InteractionSound />
+        <LanguageSwitch />
       </nav>
 
       <section className="hero shell" id="top">
@@ -65,7 +64,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
 
       <section className="impact shell" id="results" aria-label="Selected performance results">
         <div className="section-label"><span>01</span> {t("Measured impact")}</div>
-        <Results studies={caseStudies} rsWorks={content.rsWorks} />
+        <Results studies={caseStudies} />
       </section>
 
       <div className="service-rail" aria-label="Services"><div className="service-track">{[...services, ...services].map((service, index) => <span key={`${service}-${index}`}>{service}<b>✦</b></span>)}</div></div>
