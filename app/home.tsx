@@ -109,7 +109,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
         <div className="about-copy"><div className="section-label"><span>05</span> {t("About")}</div><h2>{t("Business thinking.")}<br />{t("Creative execution.")}<br /><em>{t("Technical edge.")}</em></h2><p>{t(profile.about)}</p>
           <div className="stack-group">
             <h3>{t("Certificates")}</h3>
-            <p>{t("Marketing · Web Design · Photoshop (issued by Adobe)")}</p>
+            <p>{t("Marketing · Web Design · Photoshop (issued by Adobe) · Flutter")}</p>
           </div>
           <div className="stack-group">
             <h3>{t("English")}</h3>

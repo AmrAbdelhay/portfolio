@@ -86,7 +86,7 @@ section("EDUCATION & TOOLS")
 text("<b>Modern Academy / Management Information Systems / 2020</b>", 4)
 text("Meta Ads Manager, Meta Business Suite, Photoshop, Premiere Pro, CapCut, EasyOrder, Excel, Odoo, Flutter and GitHub.", 3)
 section("CERTIFICATES & LANGUAGE")
-text("Marketing / Web Design / Photoshop (issued by Adobe)", 3)
+text("Marketing / Web Design / Photoshop (issued by Adobe) / Flutter", 3)
 text("English: A2 (CEFR, self-assessed)", 0)
 assert y > 30, f"Content exceeds page: {y=}"
 c.showPage()

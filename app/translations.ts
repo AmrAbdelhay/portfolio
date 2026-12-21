@@ -46,7 +46,7 @@ const arabic: Record<string, string> = {
   "Graduation": "حفل التخرج",
   "Work": "أعمالي",
   "Contact Amr": "تواصل مع عمرو",
-  "Marketing · Web Design · Photoshop (issued by Adobe)": "التسويق · تصميم المواقع · Photoshop (صادرة عن Adobe)",
+  "Marketing · Web Design · Photoshop (issued by Adobe) · Flutter": "التسويق · تصميم المواقع · Photoshop (صادرة عن Adobe) · Flutter",
   "Library": "المكتبة",
   "Experience": "الخبرة",
   "About": "عنّي",
