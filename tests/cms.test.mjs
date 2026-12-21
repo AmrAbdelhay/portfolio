@@ -113,7 +113,7 @@ test('RS legacy documents gain galleries without losing existing videos and resu
  delete legacy.rsDesigns;delete legacy.rsCampaigns;delete legacy.rsContent;
  const parsed=contentSchema.parse(legacy);
  assert.deepEqual(parsed.rsDesigns,[]);assert.deepEqual(parsed.rsCampaigns,[]);assert.deepEqual(parsed.rsContent,[]);
- assert.equal(parsed.rsWorks.length,5);assert.equal(parsed.caseStudies.find(b=>b.template==='rs').metrics.length,2);
+ assert.equal(parsed.rsWorks.length,5);assert.equal(parsed.caseStudies.find(b=>b.template==='rs').metrics.length,3);
  for(const section of ['rsDesigns','rsCampaigns','rsContent']) {
   parsed[section].push(newItem(section,[]));
   assert.equal(contentSchema.safeParse(parsed).success,true);
@@ -263,7 +263,7 @@ test('Noga upgrades old sales figures and keeps separate screenshot groups', () 
   const brand = old.caseStudies.find(item => item.slug === 'noga');
   brand.metrics = [{ label: 'Sales revenue', value: 'EGP 250K' }, { label: 'Estimated ROAS', value: '10×' }];
   const next = mergePortfolioContent(old);
-  assert.deepEqual(next.caseStudies.find(item => item.slug === 'noga').metrics.map(m => m.value), ['EGP 500K', '95%']);
+  assert.deepEqual(next.caseStudies.find(item => item.slug === 'noga').metrics.map(m => m.value), ['EGP 600K', '95%']);
   assert.equal(next.nogaMetaScreens.length, 2);
   assert.equal(next.nogaAdminScreens.length, 4);
   assert.equal(next.projects.find(p => p.title === 'Noga Home Store').link, 'https://noga-home-store.nogahome.workers.dev/');
@@ -275,4 +275,16 @@ test('Noga upgrades old sales figures and keeps separate screenshot groups', () 
   next.nogaAdminScreens.push({ image: '/store.jpg', label: 'Admin' });
   assert.equal(mergePortfolioContent(next).nogaAdminScreens[0].image, '/store.jpg');
   assert.equal(mergePortfolioContent(next).nogaMetaScreens[0].image, '/meta.jpg');
+});
+
+test('latest reported sales figures upgrade old published documents once', () => {
+  const old = structuredClone(defaultContent);
+  delete old.resultsVersion;
+  const rs = old.caseStudies.find(item => item.slug === 'rs');
+  rs.metrics = rs.metrics.filter(metric => metric.label !== 'Reported sales achieved');
+  old.caseStudies.find(item => item.slug === 'noga').metrics.find(metric => metric.label === 'Sales revenue').value = 'EGP 500K';
+  const updated = mergePortfolioContent(old);
+  assert.equal(updated.caseStudies.find(item => item.slug === 'rs').metrics.find(metric => metric.label === 'Reported sales achieved').value, '~EGP 500K');
+  assert.equal(updated.caseStudies.find(item => item.slug === 'noga').metrics.find(metric => metric.label === 'Sales revenue').value, 'EGP 600K');
+  assert.deepEqual(mergePortfolioContent(updated).caseStudies, updated.caseStudies);
 });

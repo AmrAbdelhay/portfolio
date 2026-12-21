@@ -1334,3 +1334,5 @@ html[dir="rtl"] .sales-comparison i { transform-origin:right; }
 .result-metrics.rs-marketing-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .experience-sales { color:var(--lime); font-size:14px; display:inline-block; margin-top:7px; }
 @media(max-width:760px) { .result-metrics.rs-marketing-metrics { grid-template-columns:1fr; } }
+
+.rs-sales-result { display:grid; gap:8px; border-top:1px solid var(--line); padding-top:18px; line-height:1.5; }

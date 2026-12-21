@@ -97,3 +97,5 @@ Owner clarified RS sales approx EGP 300K over three months and Noga total sales 
 RS recruitment priority: lead with workshop paid media and selected organic/paid reel performance. Earlier EGP 300K sales belongs in Experience and the collapsed RS history. Noga results emphasize founder-led business growth.
 
 Updated the English one-page CV (public/Amr-Abdelhay-CV.pdf) with RS workshop media buying, distinct reel results, corrected earlier sales, Noga business and messaging figures, and selected Ninja content/EasyOrder website work. Source: scripts/generate-cv.py. Ninja has no supplied project link or dates. Portfolio experience and RS summary reflect the same contributions.
+
+Release c95543c deployed successfully on Vercel (public pages HTTP 200, CV matched local, admin API 401). Owner subsequently corrected Noga total sales to EGP 600K (approx. EGP 50K ad spend, ~12x total sales-to-spend) and requested EGP 500K reported RS sales alongside reel views. The earlier RS sales-role figure remains separate; there is no supplied attribution or period for the EGP 500K figure.

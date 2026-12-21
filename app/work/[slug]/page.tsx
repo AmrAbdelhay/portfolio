@@ -72,7 +72,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <section className="detail-metrics shell" id="noga-messaging" aria-label="Selected results">
         {sales && <div><Count value={sales.value} /><span>{t("Estimated total brand sales")}</span></div>}
         <div><Count value="~EGP 50K" /><span>{t("Estimated ad spend")}</span></div>
-        {sales?.value === "EGP 500K" && <div><Count value="~10×" /><span>{t("Total sales / ad spend")}</span></div>}
+        {sales?.value === "EGP 600K" && <div><Count value="~12×" /><span>{t("Total sales / ad spend")}</span></div>}
         <div><Count value="600–700" /><span>{t("Estimated customer orders")}</span></div>
         <div><Count value="4,623" /><span>{t("Conversations started via Meta ads")}</span></div>
         <div><Count value="EGP 3.87" /><span>{t("Average cost per conversation")}</span></div>
@@ -84,6 +84,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     </>}
     {study.template === "rs" && <><nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
       <div className="shell"><div className="reel-results">
+        {study.metrics.filter(metric => metric.label === "Reported sales achieved").map(metric => <article className="rs-sales-result" key={metric.label}><Count value={metric.value} /><small>{t(metric.label)}</small></article>)}
         {rsWorks.filter(work => work.views && work.badge && work.role && work.url).slice(0,2).map(work =>
           <a key={work.id} href={work.url} target="_blank" rel="noreferrer">
             <Count value={work.views} /><small>{t(`Reel views · ${work.badge}`)}</small>

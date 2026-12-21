@@ -66,12 +66,12 @@ text("Digital marketer with hands-on experience in Meta media buying, Arabic con
 section("EXPERIENCE")
 role("Noga Home / Founder & Brand Growth Lead", "2025 - Present", [
     "Built the brand from its identity and social content to distribution across Egypt. Managed Meta ads, pricing, customer conversations and order coordination.",
-    "Generated approximately <b>EGP 500K in total brand sales</b> with about <b>EGP 50K</b> in advertising spend and an estimated 600-700 orders.",
+    "Generated approximately <b>EGP 600K in total brand sales</b> with about <b>EGP 50K</b> in advertising spend and an estimated 600-700 orders.",
     "Across 26 Meta messaging campaigns, recorded <b>4,623 conversations</b> at an average cost of <b>EGP 3.87</b> (Aug 2025-Nov 2026). Designed and developed the online store and order management dashboard (in development)."
 ])
 role("RS / Digital Marketing & Brand Growth Specialist", "Jul 2024 - Present", [
     "Worked as a media buyer on paid campaigns for financial accountant and tax workshops. Produced Arabic copy, social designs, photography, video edits and performance reports.",
-    "Filmed and edited a student testimonial and wrote its caption. The reel reached <b>742K views (organic + paid)</b>. Wrote the caption for a cash flow workshop reel that reached <b>124K organic views</b>."
+    "Filmed and edited a student testimonial and wrote its caption. The reel reached <b>742K views (organic + paid)</b>. Wrote the caption for a cash flow workshop reel that reached <b>124K organic views</b>. Reported RS sales achieved: <b>EGP 500K</b>."
 ])
 role("Ninja / Content & E-commerce", "Selected work", [
     "Created brand content and built an e-commerce website using EasyOrder."

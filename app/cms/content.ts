@@ -17,6 +17,7 @@ export const contentSchema = z.object({
     services: z.array(text).max(50),
     caseStudies: z.array(z.object({ name: text.min(1), slug: z.string().regex(/^[a-z0-9-]+$/), monogram: text, image: url, market: text, period: text, role: text, summary: text, tags: z.array(text), accent: z.string().regex(/^#[0-9a-fA-F]{6}$/), assetHint: text, metrics: z.array(metric).default([]), template: z.enum(["standard", "noga", "rs", "aleem"]).optional() }).transform(brand => ({ ...brand, template: brand.template ?? (brand.slug === "noga" || brand.slug === "rs" || brand.slug === "aleem" ? brand.slug : "standard") }))).max(50),
     projects: z.array(z.object({ title: text, short: text, image: url, category: text, description: text, tone: z.enum(["lime", "blue", "orange", "cyan", "violet", "rose", "navy", "gold"]), status: z.enum(["live", "placeholder"]), link: url.default("") })).max(200),
+    resultsVersion: z.number().int().min(0).default(1),
     experienceVersion: z.number().int().min(0).default(1),
     experience: z.array(z.object({ period: text, role: text, company: text, description: text })).max(50),
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
@@ -210,16 +211,19 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
     const legacyNogaMetrics = {
         contacts: { value: "5,760", label: "Messaging contacts (campaign sum)" },
         personalSales: { value: "95%", label: "Sales I closed personally (est.)" },
-        revenue: { value: "EGP 500K", label: "Sales revenue" },
+        revenue: { value: "EGP 600K", label: "Sales revenue" },
     };
     const caseStudies = (live.caseStudies ?? defaultContent.caseStudies).map(study => {
+        if (study.slug === "rs" && (live.resultsVersion ?? 0) < 1 && !study.metrics?.some(metric => metric.label === "Reported sales achieved")) {
+            return { ...study, metrics: [...(study.metrics ?? []), { value: "~EGP 500K", label: "Reported sales achieved" }] };
+        }
         if (study.slug !== "noga" || !study.metrics)
             return study;
         return { ...study, metrics: study.metrics.map(metric => {
             if ((metric.label === "contacts" || metric.label === "Messaging contacts") && metric.value === "3.2K+") return legacyNogaMetrics.contacts;
             if ((metric.label === "est. ROAS" && metric.value === "7.6×") || (metric.label === "Estimated ROAS" && metric.value === "10×")) return legacyNogaMetrics.personalSales;
             if (metric.label === "revenue" && metric.value === "EGP 112K") return legacyNogaMetrics.revenue;
-            if (metric.label === "Sales revenue" && metric.value === "EGP 250K") return legacyNogaMetrics.revenue;
+            if (metric.label === "Sales revenue" && (metric.value === "EGP 250K" || (metric.value === "EGP 500K" && (live.resultsVersion ?? 0) < 1))) return legacyNogaMetrics.revenue;
             return metric;
         }) };
     });
@@ -235,6 +239,7 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
                 ? live.profile.about.replace("With a 2020 degree in Management Information Systems,", "With a 2020 degree in Management Information Systems from Modern Academy,")
                 : live.profile.about,
         } : defaultContent.profile,
+        resultsVersion: Math.max(live.resultsVersion ?? 0, defaultContent.resultsVersion),
         experienceVersion: Math.max(live.experienceVersion ?? 0, defaultContent.experienceVersion),
         experience: live.experience && (live.experienceVersion ?? 0) < 1 && !live.experience.some(item => item.company.toLowerCase() === "ninja") && live.experience.length < 50
             ? [...live.experience, ...defaultContent.experience.filter(item => item.company === "Ninja")]
