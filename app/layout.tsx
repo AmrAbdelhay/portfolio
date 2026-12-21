@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/cairo";
+import { PortfolioInteractions } from "./interaction";
 import { ArabicProvider } from "./language";
 import { isArabic } from "./locale";
 import "./globals.css";
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const ar = await isArabic();
-  return <html lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"}><body><ArabicProvider value={ar}>{children}</ArabicProvider></body></html>;
+  return <html lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"}><body><ArabicProvider value={ar}><PortfolioInteractions>{children}</PortfolioInteractions></ArabicProvider></body></html>;
 }

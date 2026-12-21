@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useTranslation, LanguageSwitch, Arabic } from "./language";
 
 import { useContext, useRef, useState, type MouseEvent } from "react";
@@ -72,9 +73,9 @@ export default function Home({ content }: { content: PortfolioContent }) {
       <section className="case-section shell" id="work">
         <div className="section-head"><div className="section-label"><span>02</span> {t("Selected case studies")}</div><p>{t("How I built a brand, marketed financial services and wrote for Saudi learners.")}</p></div>
         <nav className="brand-shortcuts" aria-label="Open a case study">
-          {caseStudies.map(study => <a key={study.slug} href={`/work/${study.slug}`}>{study.name} ↗</a>)}
-          {caseStudies.some(study => study.slug === "rs") && <a href="/work/rs#rs-creative">{t("RS videos ↗")}</a>}
-          {caseStudies.some(study => study.slug === "noga") && <a href="/work/noga#noga-creative">{t("Noga videos ↗")}</a>}
+          {caseStudies.map(study => <Link key={study.slug} href={`/work/${study.slug}`}>{study.name} ↗</Link>)}
+          {caseStudies.some(study => study.slug === "rs") && <Link href="/work/rs#rs-creative">{t("RS videos ↗")}</Link>}
+          {caseStudies.some(study => study.slug === "noga") && <Link href="/work/noga#noga-creative">{t("Noga videos ↗")}</Link>}
         </nav>
         <div className="case-list">
           {caseStudies.map((study, index) => (
@@ -88,7 +89,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
                 <div className="case-meta"><span>{t(study.market)}</span><span>{t(study.period)}</span></div><h2>{study.name}</h2><h3>{study.role}</h3><p>{t(study.summary)}</p>
                 <div className="tag-row">{study.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 {study.slug !== "noga" && study.slug !== "rs" && !!study.metrics.length && <div className="mini-metrics">{study.metrics.map((metric) => <div key={metric.label}><strong dir="ltr">{metric.value}</strong><span>{t(metric.label)}</span></div>)}</div>}
-                <a className="case-work-link" href={`/work/${study.slug}`}>{t("Explore the full")} {study.name} {t("story ↗")}</a>
+                <Link className="case-work-link" href={`/work/${study.slug}`}>{t("Explore the full")} {study.name} {t("story ↗")}</Link>
               </div>
             </article>
           ))}

@@ -1,5 +1,8 @@
 // Match known copy exactly so edited CMS text remains visible in its original language.
 const arabic: Record<string, string> = {
+  "Audio controls": "التحكم في الصوت",
+  "Music on": "الموسيقى مفعّلة",
+  "Music off": "الموسيقى مغلقة",
   "Reported sales achieved": "مبيعات حققتها (حسب التقدير)",
   "Reported sales achieved and selected reel views. Organic and paid reach shown as reported.": "المبيعات المحققة حسب التقدير ومشاهدات الفيديوهات المختارة؛ النتائج العضوية والمدفوعة حسب التقارير.",
   "I managed paid media for financial accountant and tax workshops, wrote Arabic content, designed social posts, filmed and edited videos, and reported campaign performance.": "أدرت الإعلانات المدفوعة لورش المحاسب المالي والضرائب، وكتبت المحتوى العربي وصممت المنشورات وصورت الفيديوهات وعملت على المونتاج وتقارير الأداء.",
