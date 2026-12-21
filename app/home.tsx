@@ -1,7 +1,9 @@
 "use client";
 import { useTranslation, LanguageSwitch, Arabic } from "./language";
 
-import { useContext, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useContext, useRef, useState, type MouseEvent } from "react";
+import Results from "./results";
+import { InteractionSound } from "./interaction";
 import type { PortfolioContent } from "./cms/content";
 
 
@@ -36,20 +38,13 @@ export default function Home({ content }: { content: PortfolioContent }) {
   }
 
   const revenue = nogaMetrics.find(metric => metric.label === "Sales revenue")?.value;
-  const [activeFilter, setActiveFilter] = useState("All");
-  const filters = ["All", ...new Set(projects.filter(p => p.status === "live").map(p => p.category))];
-  const visibleProjects = useMemo(
-    () => projects.filter((project) => project.status === "live" && (activeFilter === "All" || project.category === activeFilter)),
-    [activeFilter, projects],
-  );
-
   return (
     <main>
       <nav className="nav shell" aria-label="Primary navigation">
         <a className="brand-mark" href="#" aria-label="Amr Ahmed Abdelhay, home">AA</a>
-        <div className="nav-links"><a href="#work">{t("Work")}</a><a href="#library">{t("Library")}</a><a href="#experience">{t("Experience")}</a><a href="#about">{t("About")}</a></div>
+        <div className="nav-links"><a href="#work">{t("Work")}</a><a href="#library">{t("Development")}</a><a href="#experience">{t("Experience")}</a><a href="#about">{t("About")}</a></div>
         <a className="nav-cta" href="/Amr-Abdelhay-CV.pdf" download>{t("Download CV")} <span aria-hidden="true">↓</span></a>
-        <LanguageSwitch />
+        <LanguageSwitch /><InteractionSound />
       </nav>
 
       <section className="hero shell" id="top">
@@ -67,13 +62,9 @@ export default function Home({ content }: { content: PortfolioContent }) {
         </div>
       </section>
 
-      <section className="impact shell" aria-label="Selected performance results">
+      <section className="impact shell" id="results" aria-label="Selected performance results">
         <div className="section-label"><span>01</span> {t("Measured impact")}</div>
-        <div className="stat-grid">
-          {nogaMetrics.map(metric => <article key={metric.label}><strong dir="ltr">{metric.value}</strong><span>{t(metric.label)}</span></article>)}
-          {caseStudies.some(study => study.slug === "noga") && <article><strong>4,623</strong><span>{t("Conversations started · 26 Meta campaigns")}</span></article>}
-        </div>
-        <p className="data-note">{t("Noga Home · Sales figures are my estimates. Meta reports cover 17 Aug 2025 to 10 Nov 2026. Contacts are summed across 38 campaigns and may repeat. The conversation count covers 26 campaigns.")} <a href="/work/noga#noga-messaging">{t("See campaign results ↗")}</a></p>
+        <Results studies={caseStudies} rsWorks={content.rsWorks} />
       </section>
 
       <div className="service-rail" aria-label="Services"><div className="service-track">{[...services, ...services].map((service, index) => <span key={`${service}-${index}`}>{service}<b>✦</b></span>)}</div></div>
@@ -96,7 +87,7 @@ export default function Home({ content }: { content: PortfolioContent }) {
               <div className="case-copy">
                 <div className="case-meta"><span>{t(study.market)}</span><span>{t(study.period)}</span></div><h2>{study.name}</h2><h3>{study.role}</h3><p>{t(study.summary)}</p>
                 <div className="tag-row">{study.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                {study.template !== "rs" && !!study.metrics.length && <div className="mini-metrics">{study.metrics.map((metric) => <div key={metric.label}><strong dir="ltr">{metric.value}</strong><span>{t(metric.label)}</span></div>)}</div>}
+                {study.slug !== "noga" && study.slug !== "rs" && !!study.metrics.length && <div className="mini-metrics">{study.metrics.map((metric) => <div key={metric.label}><strong dir="ltr">{metric.value}</strong><span>{t(metric.label)}</span></div>)}</div>}
                 <a className="case-work-link" href={`/work/${study.slug}`}>{t("Explore the full")} {study.name} {t("story ↗")}</a>
               </div>
             </article>
@@ -105,18 +96,13 @@ export default function Home({ content }: { content: PortfolioContent }) {
       </section>
 
       <section className="project-section shell" id="library">
-        <div className="section-head"><div className="section-label"><span>03</span> {t("Work library")}</div><p>{t("Browse campaigns, design work and software projects.")}</p></div>
-        <div className="filters" role="group" aria-label="Filter projects">{filters.map((filter) => <button key={filter} aria-pressed={activeFilter === filter} className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)}>{t(filter)}</button>)}</div>
-        <ProjectGrid items={visibleProjects.filter(item => item.category !== "Development")} />
-        {visibleProjects.some(item => item.category === "Development") && <section className="development">
-          <h2>{t("Web & app development")}</h2>
-          <ProjectGrid items={visibleProjects.filter(item => item.category === "Development")} />
-        </section>}
+        <div className="section-head"><h2>{t("Web & app development")}</h2></div>
+        <ProjectGrid items={projects.filter(item => item.status === "live" && item.category === "Development")} />
       </section>
 
       <section className="experience shell" id="experience">
         <div className="section-head"><div className="section-label"><span>04</span> {t("Experience")}</div><p>{t("A path built across operations, sales, creativity, and growth.")}</p></div>
-        <div className="timeline">{experience.map((item) => <article key={`${item.company}-${item.role}`}><div className="timeline-period">{t(item.period)}</div><div><h3>{item.role}</h3><p>{item.company}</p></div><p className="timeline-copy">{t(item.description)}</p></article>)}</div>
+        <div className="timeline">{experience.map((item) => <article key={`${item.company}-${item.role}`}><div className="timeline-period">{t(item.period)}</div><div><h3>{t(item.role)}</h3><p>{item.company}</p></div><p className="timeline-copy">{t(item.description)}{item.company === "RS" && item.role === "Sales & Operations" && item.description === "Early experience in customer sales and operations, including Odoo ERP data entry and reporting, before moving into digital marketing." && <><br /><strong className="experience-sales">{t("Approximately EGP 300K in sales over three months.")}</strong></>}</p></article>)}</div>
       </section>
 
       <section className="about shell" id="about">

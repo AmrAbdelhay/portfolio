@@ -89,3 +89,11 @@ Noga recruitment layout supersedes the earlier journey and four-ad comparison. S
 Public language switch in app/language.tsx sets portfolio_lang (English default). Server layout and case pages read it with app/locale.ts. Cairo is bundled locally. Add exact English-to-Arabic translations to app/translations.ts when CMS copy changes. Keep brand names, technical terms and badges in English. No changes to stored CMS content or the English CV.
 
 Recruitment review (15 Dec 2026). Image-free GitHub projects now use compact links. Paid growth opens #noga-meta. Case footers link to contact and CV. Checked 390/1280 in both languages, CMS tests (23), TypeScript and Next build. No CMS writes.
+
+December 21 recruitment redesign (local work). Home now has switchable Noga/RS results, animated counters and optional click audio. Removed repeated brand/content cards from the home library while retaining development links. Noga distribution began in Alexandria and expanded nationwide; 600–700 orders are the owner's approximate estimate, not a ledger count. RS media buying experience includes financial accountant and tax workshops; campaign-level metrics are pending. Keep sales separate from advertising results and preserve organic/paid labels. No CMS publication.
+
+Owner clarified RS sales approx EGP 300K over three months and Noga total sales EGP 500K versus approx EGP 50K advertising spend; display a 10x total sales-to-spend ratio, with animated comparison bars. Workshop campaign metrics still pending.
+
+RS recruitment priority: lead with workshop paid media and selected organic/paid reel performance. Earlier EGP 300K sales belongs in Experience and the collapsed RS history. Noga results emphasize founder-led business growth.
+
+Updated the English one-page CV (public/Amr-Abdelhay-CV.pdf) with RS workshop media buying, distinct reel results, corrected earlier sales, Noga business and messaging figures, and selected Ninja content/EasyOrder website work. Source: scripts/generate-cv.py. Ninja has no supplied project link or dates. Portfolio experience and RS summary reflect the same contributions.

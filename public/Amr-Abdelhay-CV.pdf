@@ -1,305 +1,106 @@
-%PDF-1.3
-%âãÏÓ
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/PageMode /UseNone
-/Pages 2 0 R
-/Type /Catalog
+/F1 2 0 R /F2 3 0 R
 >>
 endobj
 2 0 obj
 <<
-/Count 1
-/Kids [ 3 0 R ]
-/Type /Pages
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
 >>
 endobj
 3 0 obj
 <<
-/Contents 4 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 2 0 R
-/Resources <<
-/Font 5 0 R
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ 8 0 R 9 0 R 10 0 R ]
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
-[ 14 0 R 15 0 R ]
+<<
+/A <<
+/S /URI /Type /Action /URI (mailto:amr743366@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 113.498 745.6898 230.417 758.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
 <<
-/F1 6 0 R
-/F1-0 12 0 R
-/F2 7 0 R
-/F2-0 13 0 R
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AmrAbdelhay)
+>> /Border [ 0 0 0 ] /Rect [ 239.393 745.6898 273.625 758.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://amr-abdelhay.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 282.601 745.6898 322.949 758.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://noga-home-store.nogahome.workers.dev/)
+>> /Border [ 0 0 0 ] /Rect [ 331.925 745.6898 387.563 758.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
-/Type /Annot
-/Subtype /Link
-/Rect [ 113.18 723 219.47 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (mailto\072amr743366\100gmail\056com)
->>
-/P 3 0 R
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R ] /Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 9 0 obj
 <<
-/Type /Annot
-/Subtype /Link
-/Rect [ 227.63 723 339.34 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057AmrAbdelhay)
->>
-/P 3 0 R
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
 >>
 endobj
 10 0 obj
 <<
-/Type /Annot
-/Subtype /Link
-/Rect [ 347.5 723 427.53 736 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057noga\055home\055store\056nogahome\056workers\056dev\057)
->>
-/P 3 0 R
+/Author (Amr Ahmed Abdelhay) /CreationDate (D:20261222005022+02'00') /Creator (anonymous) /Keywords () /ModDate (D:20261222005022+02'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Amr Ahmed Abdelhay - Digital Marketing Specialist) /Trapped /False
 >>
 endobj
 11 0 obj
 <<
-/Author (anonymous)
-/CreationDate (D\07220261215001220\05302\04700\047)
-/Creator (anonymous)
-/Keywords ()
-/ModDate (D\07220261215001220\05302\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (unspecified)
-/Title (Amr Ahmed Abdelhay \174 Digital Marketing \046 Brand Growth)
-/Trapped /False
+/Count 1 /Kids [ 8 0 R ] /Type /Pages
 >>
 endobj
 12 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-13 0 obj
-<<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-14 0 obj
-<<
-/Length 4053
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2234
 >>
 stream
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-.090196 .156863 .168627 rg
-BT /F2 28 Tf 33.6 TL ET
-BT 1 0 0 1 50 789 Tm (Amr Ahmed Abdelhay) Tj T* ET
-.066667 .392157 .329412 rg
-BT /F2 15 Tf 18 TL ET
-BT 1 0 0 1 50 751 Tm (Digital Marketing Specialist) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 50 726 Tm (Cairo, Egypt | amr743366@gmail.com | github.com/AmrAbdelhay | Noga Home Store) Tj T* ET
-.066667 .392157 .329412 RG
-n 50 709 m 545 709 l S
-.066667 .392157 .329412 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 694 Tm (PROFILE) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 670 Tm (I plan Meta campaigns, write Arabic copy and produce short videos. Running my own home textiles) Tj T* ET
-BT 1 0 0 1 50 655 Tm (brand has also taught me how to turn customer conversations into orders and coordinate delivery) Tj T* ET
-BT 1 0 0 1 50 640 Tm (across Egypt.) Tj T* ET
-.066667 .392157 .329412 RG
-n 50 622 m 545 622 l S
-.066667 .392157 .329412 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 607 Tm (EXPERIENCE) Tj T* ET
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 479.41 583 Tm (2025 - Present) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F2 13 Tf 15.6 TL ET
-BT 1 0 0 1 50 583 Tm (Noga Home / Founder & Brand Growth Lead) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 560 Tm (Built the brand from its first logo to nationwide distribution. Managed pricing, advertising and) Tj T* ET
-BT 1 0 0 1 50 545 Tm (customer conversations. Closed an estimated 95% of sales personally, with total brand sales of) Tj T* ET
-BT 1 0 0 1 50 530 Tm (approximately EGP 500,000.) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 509 Tm (Tested ad creatives across Meta campaigns. The 26 campaigns reporting messaging conversations) Tj T* ET
-BT 1 0 0 1 50 494 Tm (recorded 4,623 starts at EGP 3.87 each from 17 Aug 2025 to 10 Nov 2026.) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 473 Tm (Designed and developed the online store and its order management dashboard. The store is still in) Tj T* ET
-BT 1 0 0 1 50 458 Tm (development.) Tj T* ET
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 463.85 431 Tm (Jul 2024 - Present) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F2 13 Tf 15.6 TL ET
-BT 1 0 0 1 50 431 Tm (RS / Digital Marketing & Brand Growth Specialist) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 408 Tm (Filmed, edited and wrote the caption for a student testimonial that reached 742K views across paid) Tj T* ET
-BT 1 0 0 1 50 393 Tm (and organic distribution. Wrote the caption for a cash flow workshop reel that received 124K organic) Tj T* ET
-BT 1 0 0 1 50 378 Tm (views.) Tj T* ET
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 481.08 351 Tm (Feb - Jul 2024) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F2 13 Tf 15.6 TL ET
-BT 1 0 0 1 50 351 Tm (RS / Sales & Operations) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 328 Tm (Generated approximately EGP 200,000 in sales in three months before moving into customer) Tj T* ET
-BT 1 0 0 1 50 313 Tm (operations, Odoo data entry and reporting.) Tj T* ET
-BT /F1 10 Tf 12 TL ET
-BT 1 0 0 1 482.2 286 Tm (Selected work) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F2 13 Tf 15.6 TL ET
-BT 1 0 0 1 50 286 Tm (Aleem / Content & Social Media) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 263 Tm (Wrote Arabic educational and promotional copy and designed social posts for a Saudi audience) Tj T* ET
-BT 1 0 0 1 50 248 Tm (interested in business and finance.) Tj T* ET
-.066667 .392157 .329412 RG
-n 50 230 m 545 230 l S
-.066667 .392157 .329412 rg
-BT /F2 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 215 Tm (EDUCATION & TOOLS) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F2 12 Tf 14.4 TL ET
-BT 1 0 0 1 50 191 Tm (Modern Academy / Management Information Systems / 2020) Tj T* ET
-.090196 .156863 .168627 rg
-BT /F1 11 Tf 13.2 TL ET
-BT 1 0 0 1 50 169 Tm (Meta Ads Manager, Meta Business Suite, Photoshop, Premiere Pro, CapCut, Excel, Odoo, Flutter) Tj T* ET
-BT 1 0 0 1 50 154 Tm (and GitHub.) Tj T* ET
- 
-
-Q
-
-endstream
-endobj
-15 0 obj
-<<
-/Length 486
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-0.066667 0.392157 0.329412 RG
-n
-50 133 m
-545 133 l
-S
-0.066667 0.392157 0.329412 rg
-BT
-/F2-0 11 Tf
-13.2 TL
-ET
-BT
-1 0 0 1 50 114 Tm
-(CERTIFICATES \046 LANGUAGE) Tj
-T*
-ET
-0.090196 0.156863 0.168627 rg
-BT
-/F1-0 11 Tf
-13.2 TL
-ET
-BT
-1 0 0 1 50 93 Tm
-(Marketing   \057   Web Design   \057   Photoshop \050issued by Adobe\051) Tj
-T*
-ET
-BT
-1 0 0 1 50 74 Tm
-(English\072 A2 \050CEFR\054 self\055assessed\051) Tj
-T*
-ET
-Q
-
-endstream
+Gau0DgN):C&:O:So[=SFJ6"T3b#9u%NoOm`>FPl4%+9Z<,AEC1OYKl3q"0Mu!#rRd0/cf7h7@sE:S0fq#Aj;tk'rTrS5/%lfE'$Hko:]#nmQhNUZmVHLVDg@_/fC\(V4"bqTB&I3&-K(i!0#ic`u:%&NoO3epSWd@;,?2@3;?aZj)qK6'BV4#.'\o$!D\0kr5"/;RpgpIb+VD$Nn"r/j8g8ji[*eFBpELn#@1?>^^2lVFV%q7/TCeb82i]BZ*HaUtTkcn&`!=hm9oJ5a:5]/`SbaQD`!%Dbp6g\T2dKLD'fm+^ou3@C0,O$N:.fp@'Q*75BE;GX:ir+sSYH,+d?2*;8nIG0cQPURW@De1DJOc;V`D@dTU;#YYpKFK6[:iTJQTG@r:(d"URQDX->o<P:0OFqK8<DQl-f_PG#-Xmq@kE@nr_!;e(LD1f^i<<b=\DXVJ_kEhr2!"-;g'f5o:\T]sanpDt;ei07*_lQ.DAl)/)/=B*Q+aGV#49t^b:r-fd;.)Ch;+1JSM\2>A.ti9h#(k'$";/rpbnVc5;s+!EO<VLK0pQR;\(Bq[4g:;o5SL#)cje>3U+i>dU)'8oTkq_h$B^uLYm6-ud&9nP@kj*7,V'.("@3D`b1]D1"HAkYCMebg.p3d[gL)B#X`M<784f4>#q-9DdDhLi()i<-YaP#n]a6?CmoSW(_Fnt<=Ek/-YVN0I1A^lkFE]p[*fbE"mX(Jh3*&Ija@H-</o^`J(Xkj'n;P43)"TMD&L\aZeE$3pn0Jk4P*5ST>jFXWVZ>2qh\/9t([3um@CWc#KaulF.M6KPHDHHMD83YPS5>FKhB"[G#UrRVh*qrS&eHn1@VTHs.(L])V@sMEgNWc4#qfdXeJ8XSS1JVOR>rJrgb_PF=CaH@.]("@$Z5Eb$>FH/N@QVjEur)!L#8eIh+`^o+O'OSSb9!E[UhNq0>N8p?TEbaBMJ_.\/8*XJj6OL&(4Isbn\g:M:UnW(:pr&Tnu0WbrJc^,tY);DdN<V<R"9N]Mo+E>s*H:m?/;BV3od2/dmQfdDJ"&[U*0r+K7qDJrCkWm7u!9X+\V3PN[eIU!^QNf@T,$:]UXJ9hhZdP(aBn9l[Iu,T#^lib(:@gO\\X,3)fiLr.[E_)i3CGct)^kBjQ"=oI3@`sigQ>D$qs]'DE/r'C>gmQXnEfl0!3/*<Z=2!"l^km$*lWnCVAM7WrAbeQBjI1[-\bW$1hgp^DB^qM_%Da>2caS4lnbjY3`;tb*\7.sm$4e]6rHL@\fXbUQrrEqRW5Kd$(fDe%Hq-I`ga(2Z_*1)_o6u(E!G,uR%(;_c^^_,^6^`3Y.2ag01#Ub0I\MAk>j:R\k8g_34(9W80AON$MCGeGP=LHac=c!7!H'*'bNF]h_)i7Cr*KG14N"Ej??;:CeFK1<nH^X;.f;W8GAi8:b<;Isd]Sm<E)`$B_aU$b-'O4Kk*$S8tAqk#oj/+:),>kbER<uYpJZGY@M*8\oK&i;t?T/W!X)S+/BmX(Re[X%5=1^3k,'Y@HR&>>be>%&f&nHY_0fZ=c!GgR>Q=g]bTdfM_W`2GuYl#HV^)Y];oE1$jBm@i+7%^XN"hW&-1dqG%M:"=Fe9bL5^-PoO41dYX2q0#fI9(u>XW7!%R?8J8<])=V-(RUq+-^BMNJLiqBQANf\o_]oAbOV&V:eUL-<9qLBsr8Qb&"]iZ-(uGb!.@+Rc^VAM^"FS+^6lcb++FBa4jUPf7U?j[fU3FXLiL>b*Y%L4juj<M;LlR&\6Sdi+9T1H'`R*I[-I9p._pX_FiZ!>.ZZ_iE15E/17h%]7.eBL=:!&kRJ?U%D((?Q=H'OCZMHrbL?EQ<9r*<R1tbN<J"-WWAcb?jV4gUEh,-<D8T)lq*s?TP^*NL;=,0g%IDiXRP&J.qbOYhc+.>$2-kFlh:h)aQf2=uIWLLYRGQ_(:(Gh$$,\?or+_[BTD%7Z8".V0&<W>l.n&jV7S]Q<7N7`b2d&^@1Pn%5_X*U7JeRq"'i@H;%q8[s-JF``5HWZ[-7(Ek)fE(/d1a'mAR<A)WoRC_#&d%i@B%s"<l^hn&PXb]D0C]pZrHlRNDZ\;V;'bOj)hsa!F+c%c5d9UNn:HCC@hp)GLQ0R3?i,n5lb1#Y0Xfjc47SPEpWcE??@2/[2Y8.$,.Ss<I5QFBM,#n,>shR*3ZT2Hq%o!FT=e&Xjocl3*(^-I">L]j>Rpc(s6eS^-eGbds6^>M%HEOZZ+j`IsXT_kl~>endstream
 endobj
 xref
-0 16
+0 13
 0000000000 65535 f 
-0000000015 00000 n 
-0000000083 00000 n 
-0000000142 00000 n 
-0000000372 00000 n 
-0000000405 00000 n 
-0000000472 00000 n 
-0000000579 00000 n 
-0000000691 00000 n 
-0000000873 00000 n 
-0000001065 00000 n 
-0000001284 00000 n 
-0000001625 00000 n 
-0000001733 00000 n 
-0000001846 00000 n 
-0000005952 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000497 00000 n 
+0000000677 00000 n 
+0000000858 00000 n 
+0000001053 00000 n 
+0000001294 00000 n 
+0000001363 00000 n 
+0000001675 00000 n 
+0000001735 00000 n 
 trailer
 <<
-/Size 16
-/Root 1 0 R
-/Info 11 0 R
-/ID [ <aae4a2f9de7a5ec783d00c881f0292ec> <aae4a2f9de7a5ec783d00c881f0292ec> ]
+/ID 
+[<ac8cb5019e9aafb316aab0cad0597fa1><ac8cb5019e9aafb316aab0cad0597fa1>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 10 0 R
+/Root 9 0 R
+/Size 13
 >>
 startxref
-6490
+4061
 %%EOF

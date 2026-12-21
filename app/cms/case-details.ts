@@ -16,7 +16,7 @@ export const details = {
         headline: "Sales first. Then operations. Then marketing.",
         intro: "My RS work developed across three connected roles. I started close to customers, moved into the systems behind the business, and began working in digital marketing in July 2024.",
         chapters: [
-            { number: "01", title: "Sales · from February 2024", text: "Worked with customers and generated approximately EGP 200,000 in sales over a three-month period.", evidence: "~EGP 200K sales · 3 months" },
+            { number: "01", title: "Sales · from February 2024", text: "Worked with customers and generated approximately EGP 300,000 in sales over a three-month period.", evidence: "~EGP 300K sales · 3 months" },
             { number: "02", title: "Operations · before July 2024", text: "Handled operational coordination, Odoo ERP data entry, and reporting. This gave me a closer view of the customer and business workflow.", evidence: "Customer operations · Odoo · Reports" },
             { number: "03", title: "Digital marketing · July 2024 onward", text: "Created designs and content, photographed and edited short-form video, managed publishing and moderation, worked on Meta campaigns, and reported performance.", evidence: "Designs · Video · Campaign results · Engaging posts" },
         ],

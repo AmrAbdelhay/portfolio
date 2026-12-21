@@ -17,6 +17,7 @@ export const contentSchema = z.object({
     services: z.array(text).max(50),
     caseStudies: z.array(z.object({ name: text.min(1), slug: z.string().regex(/^[a-z0-9-]+$/), monogram: text, image: url, market: text, period: text, role: text, summary: text, tags: z.array(text), accent: z.string().regex(/^#[0-9a-fA-F]{6}$/), assetHint: text, metrics: z.array(metric).default([]), template: z.enum(["standard", "noga", "rs", "aleem"]).optional() }).transform(brand => ({ ...brand, template: brand.template ?? (brand.slug === "noga" || brand.slug === "rs" || brand.slug === "aleem" ? brand.slug : "standard") }))).max(50),
     projects: z.array(z.object({ title: text, short: text, image: url, category: text, description: text, tone: z.enum(["lime", "blue", "orange", "cyan", "violet", "rose", "navy", "gold"]), status: z.enum(["live", "placeholder"]), link: url.default("") })).max(200),
+    experienceVersion: z.number().int().min(0).default(1),
     experience: z.array(z.object({ period: text, role: text, company: text, description: text })).max(50),
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
     aleemDesigns: z.array(z.object({ image: url, label: text })).max(200),
@@ -74,8 +75,14 @@ export const contentSchema = z.object({
             if (story?.intro.startsWith("Noga Home is the full story of a brand I built and operated myself.")) value.details[brand.slug] = structuredClone(details.noga);
         }
         if (brand.template !== "rs") continue;
+        for (const metric of brand.metrics) if (metric.label === "sales" && metric.value === "~EGP 200K") metric.value = "~EGP 300K";
+        for (const chapter of value.details[brand.slug]?.chapters ?? []) {
+            if (chapter.text === "Worked with customers and generated approximately EGP 200,000 in sales over a three-month period.") chapter.text = chapter.text.replace("200,000", "300,000");
+            if (chapter.evidence === "~EGP 200K sales · 3 months") chapter.evidence = "~EGP 300K sales · 3 months";
+        }
         if (brand.role === "Sales → Operations → Marketing") brand.role = "Digital Marketing · Content · Design · Paid Media";
-        if (brand.summary.startsWith("Started in sales, generating approximately EGP 200K")) brand.summary = "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.";
+        if (/^Started in sales, generating approximately EGP (200|300)K/.test(brand.summary)) brand.summary = "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.";
+        if (brand.summary === "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.") brand.summary = "I managed paid media for financial accountant and tax workshops, wrote Arabic content, designed social posts, filmed and edited videos, and reported campaign performance.";
         if (brand.tags.join("|") === "Sales|Operations|Marketing|Design|Video") brand.tags = ["Content", "Design", "Video", "Paid Media"];
         const story = value.details[brand.slug];
         if (story?.headline === "Sales first. Then operations. Then marketing.") {
@@ -94,7 +101,10 @@ export const contentSchema = z.object({
         project.description = "Social designs, video production, written content and paid campaign results.";
         }
     }
-    for (const item of value.experience) if (item.company === "RS" && item.description.startsWith("Approximately EGP 200K in sales across three months")) item.description = "Early experience in customer sales and operations, including Odoo ERP data entry and reporting, before moving into digital marketing.";
+    for (const item of value.experience) if (item.company === "RS" && /^Approximately EGP (200|300)K in sales across three months/.test(item.description)) item.description = "Early experience in customer sales and operations, including Odoo ERP data entry and reporting, before moving into digital marketing.";
+    for (const item of value.experience) {
+        if (item.company === "RS" && item.description === "Content, design, photography, video, social operations, paid media, and performance reporting.") item.description = "Media buying for financial accountant and tax workshops, Arabic content writing, social design, photography, video editing and performance reporting.";
+    }
     return value;
 }).superRefine((value, ctx) => {
     const slugs = value.caseStudies.map(x => x.slug);
@@ -225,6 +235,10 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
                 ? live.profile.about.replace("With a 2020 degree in Management Information Systems,", "With a 2020 degree in Management Information Systems from Modern Academy,")
                 : live.profile.about,
         } : defaultContent.profile,
+        experienceVersion: Math.max(live.experienceVersion ?? 0, defaultContent.experienceVersion),
+        experience: live.experience && (live.experienceVersion ?? 0) < 1 && !live.experience.some(item => item.company.toLowerCase() === "ninja") && live.experience.length < 50
+            ? [...live.experience, ...defaultContent.experience.filter(item => item.company === "Ninja")]
+            : live.experience ?? defaultContent.experience,
         caseStudies,
         rsDesignsVersion: Math.max(designVersion, 1),
         rsWorksVersion: Math.max(liveVersion, defaultContent.rsWorksVersion),
