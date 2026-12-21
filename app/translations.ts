@@ -1,5 +1,6 @@
 // Match known copy exactly so edited CMS text remains visible in its original language.
 const arabic: Record<string, string> = {
+  "Play music": "شغّل الموسيقى",
   "Audio controls": "التحكم في الصوت",
   "Music on": "الموسيقى مفعّلة",
   "Music off": "الموسيقى مغلقة",

@@ -1353,24 +1353,7 @@ html[dir="rtl"] .sales-comparison i { transform-origin:right; }
   .music-toggle[aria-pressed="true"] .music-waves i { animation: equalizer .95s ease-in-out infinite alternate; }
   .music-toggle[aria-pressed="true"] .music-waves i:nth-child(2) { animation-delay: -.48s; }
   .music-toggle[aria-pressed="true"] .music-waves i:nth-child(3) { animation-delay: -.22s; }
-  @supports (animation-timeline: view()) {
-    main :is(.section-head,.case-copy,.case-visual,.project-card,.timeline article,.about-copy,.stack-panel,.detail-hero-row,.detail-metrics > div,.reel-results > a,.reel-results > article,.workshop-feature,.rs-portfolio-card,.creative-gallery-heading,.rs-gallery-heading,.detail-chapter-list article,.noga-screens figure,.detail-website,.footer h2) {
-      animation: scroll-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-    main .result-dashboard {
-      animation: scroll-dashboard linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 72%;
-    }
-    main .case-card:nth-child(even) .case-visual {
-      animation-name: scroll-reveal-image;
-    }
-    main :is(.section-head,.case-copy,.case-visual,.project-card,.timeline article,.about-copy,.stack-panel,.detail-hero-row,.detail-metrics > div,.reel-results > a,.reel-results > article,.workshop-feature,.rs-portfolio-card,.creative-gallery-heading,.rs-gallery-heading,.detail-chapter-list article,.noga-screens figure,.detail-website,.result-dashboard):has(:focus-visible) {
-      animation: none;
-    }
-  }
+
 }
 @keyframes hero-type-in {
   from { opacity:0; transform:translateY(28px); clip-path:inset(0 0 100% 0); }
@@ -1380,9 +1363,6 @@ html[dir="rtl"] .sales-comparison i { transform-origin:right; }
 @keyframes status-breathe { 0%,100% { box-shadow:0 0 8px var(--lime); } 50% { box-shadow:0 0 22px var(--lime),0 0 0 5px #d9ff4f18; } }
 @keyframes result-text-in { from { opacity:.4; translate:0 14px; } to { opacity:1; translate:0 0; } }
 @keyframes metric-in { from { opacity:0; translate:0 22px; scale:.975; } to { opacity:1; translate:0 0; scale:1; } }
-@keyframes scroll-reveal { from { opacity:.2; translate:0 38px; } to { opacity:1; translate:0 0; } }
-@keyframes scroll-reveal-image { from { opacity:.2; translate:0 46px; scale:.97; } to { opacity:1; translate:0 0; scale:1; } }
-@keyframes scroll-dashboard { from { opacity:.3; translate:0 32px; scale:.985; } to { opacity:1; translate:0 0; scale:1; } }
 @keyframes equalizer { from { transform:scaleY(.45); } to { transform:scaleY(1); } }
 
 /* The selection indicator slides between the two real buttons. */
@@ -1468,3 +1448,55 @@ html[dir="rtl"] .result-switch[data-active="1"]::before { transform:translateX(-
 main > .nav { position:sticky; top:0; background:color-mix(in srgb,var(--ink) 93%,transparent); backdrop-filter:blur(15px); z-index:20; }
 html { scroll-padding-top:96px; }
 @media(max-width:760px) { html { scroll-padding-top:120px; } }
+
+/* Clearly visible interaction feedback, independent of browser scroll animation support. */
+main > .nav::after {
+  content:""; position:absolute; inset-inline:0; bottom:-1px; height:3px;
+  border-radius:999px; background:linear-gradient(90deg,#a0ff51,var(--lime),#f6ffd2);
+  transform:scaleX(var(--page-progress,0)); transform-origin:left center; pointer-events:none;
+  box-shadow:0 0 12px #d9ff4f9c;
+}
+html[dir="rtl"] main > .nav::after { transform-origin:right center; }
+main :is(.button,.case-work-link,.result-switch button,.audio-controls button,.brand-shortcuts a,.rs-gallery-controls button,.language-switch,.nav-cta,.result-link) {
+  position:relative; isolation:isolate; overflow:hidden;
+}
+.button-ripple {
+  position:absolute; z-index:2; display:block; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,#ffffffb0 0%,#ffffff37 36%,#ffffff00 70%);
+}
+.button.primary .button-ripple { background:radial-gradient(circle,#293d00a0 0%,#293d0040 35%,transparent 70%); }
+.button { border-radius:10px; }
+.button.primary { box-shadow:0 3px 0 #99b82f,0 7px 18px #d9ff4f12; }
+.button.ghost { border-color:#565e53; }
+.result-switch::before { transition:transform .65s cubic-bezier(.22,1.25,.36,1),background .45s; }
+@media (prefers-reduced-motion:no-preference) {
+  .button::before {
+    content:""; position:absolute; z-index:0; pointer-events:none; inset:0;
+    background:linear-gradient(115deg,transparent 15%,#ffffff55 45%,transparent 70%);
+    translate:-125% 0; transition:translate .62s cubic-bezier(.2,.75,.25,1);
+  }
+  .button:active, .result-switch button:active, .brand-shortcuts a:active, .audio-controls button:active {
+    scale:.94; transition:scale .1s ease;
+  }
+  .result-panel { animation-duration:.8s; }
+  .result-metrics article { animation-duration:.9s; }
+  .result-metrics article:nth-child(2) { animation-delay:.12s; }
+  .result-metrics article:nth-child(3) { animation-delay:.24s; }
+  .music-toggle[aria-pressed="true"] .music-waves { filter:drop-shadow(0 0 4px var(--lime)); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .button:hover { translate:0 -5px; scale:1.035; }
+  .button:hover::before { translate:125% 0; }
+  .button.primary:hover { box-shadow:0 3px 0 #99b82f,0 12px 34px #d9ff4f60; background:#edff9a; }
+  .button.ghost:hover { background:#27351f; color:var(--lime); box-shadow:0 10px 30px #d9ff4f22; }
+  .brand-shortcuts a:hover, .rs-gallery-controls button:hover, .result-link:hover { scale:1.055; border-color:var(--lime); color:var(--lime); }
+  .nav-links a { position:relative; transition:color .25s,translate .3s; }
+  .nav-links a::after { content:""; position:absolute; bottom:0; inset-inline:0; height:2px; background:var(--lime); scale:0 1; transform-origin:left; transition:scale .35s cubic-bezier(.2,.75,.25,1); }
+  .nav-links a:hover { translate:0 -3px; }
+  .nav-links a:hover::after { scale:1 1; }
+  .case-card:hover .case-visual { box-shadow:0 18px 45px color-mix(in srgb,var(--accent) 18%,transparent); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .result-switch::before { transition:none; }
+  main > .nav::after { box-shadow:none; }
+}

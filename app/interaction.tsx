@@ -32,25 +32,30 @@ export function Count({ value }: { value: string }) {
 }
 
 const AudioControls = createContext({
-  sound: false,
+  sound: true,
   music: false,
+  musicReady: true,
   toggleSound: () => {},
   toggleMusic: () => {},
 });
 
 export function PortfolioInteractions({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const [music, setMusic] = useState(false);
+  const [musicReady, setMusicReady] = useState(true);
   const context = useRef<AudioContext | null>(null);
   const track = useRef<HTMLAudioElement | null>(null);
   const musicRequested = useRef(false);
   const playbackAttempt = useRef(0);
-  const soundRequested = useRef(false);
+  const soundRequested = useRef(true);
+  const musicAutoStart = useRef(true);
 
   useEffect(() => {
-    soundRequested.current = localStorage.getItem("portfolio-sound") === "on";
+    soundRequested.current = localStorage.getItem("portfolio-sound") !== "off";
+    musicAutoStart.current = localStorage.getItem("portfolio-music") !== "off";
     setSound(soundRequested.current);
+    setMusicReady(musicAutoStart.current);
     return () => {
       track.current?.pause();
       void context.current?.close().catch(() => {});
@@ -65,10 +70,10 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
       const now = audio.currentTime;
       const gain = audio.createGain();
       gain.gain.setValueAtTime(.001, now);
-      gain.gain.exponentialRampToValueAtTime(.035, now + .008);
-      gain.gain.exponentialRampToValueAtTime(.001, now + .13);
+      gain.gain.exponentialRampToValueAtTime(.15, now + .006);
+      gain.gain.exponentialRampToValueAtTime(.001, now + .19);
       gain.connect(audio.destination);
-      [740, 1110].forEach((frequency, i) => {
+      [680, 1020].forEach((frequency, i) => {
         const tone = audio.createOscillator();
         tone.type = "sine";
         tone.frequency.setValueAtTime(frequency, now);
@@ -77,7 +82,7 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
         level.gain.value = i ? .24 : 1;
         tone.connect(level).connect(gain);
         tone.start(now);
-        tone.stop(now + .14);
+        tone.stop(now + .2);
         tone.onended = () => { tone.disconnect(); level.disconnect(); if (i) gain.disconnect(); };
       });
     } catch { /* Browsers may restrict audio playback. */ }
@@ -100,24 +105,34 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
     });
   }
 
+  function enableMusic() {
+    const player = track.current;
+    if (!player) return;
+    if (!player.getAttribute("src")) player.src = "/portfolio-ambient.wav?v=2";
+    player.loop = true;
+    player.volume = .65;
+    musicAutoStart.current = false;
+    musicRequested.current = true;
+    setMusicReady(false);
+    setMusic(true);
+    localStorage.setItem("portfolio-music", "on");
+    if (document.hidden || Array.from(document.querySelectorAll<HTMLVideoElement>("main video")).some(video => !video.paused && !video.ended)) return;
+    startMusic(player);
+  }
+
   function toggleMusic() {
     if (soundRequested.current) playClick();
     if (musicRequested.current) {
       musicRequested.current = false;
+      musicAutoStart.current = false;
       playbackAttempt.current++;
       setMusic(false);
+      setMusicReady(false);
+      localStorage.setItem("portfolio-music", "off");
       track.current?.pause();
-      return;
+    } else {
+      enableMusic();
     }
-    const player = track.current;
-    if (!player) return;
-    if (!player.getAttribute("src")) player.src = "/portfolio-ambient.wav";
-    player.loop = true;
-    player.volume = .55;
-    musicRequested.current = true;
-    setMusic(true);
-    if (document.hidden || Array.from(document.querySelectorAll<HTMLVideoElement>("main video")).some(video => !video.paused && !video.ended)) return;
-    startMusic(player);
   }
 
   useEffect(() => {
@@ -129,16 +144,60 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
       return;
     }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const revealTargets = document.querySelectorAll<HTMLElement>("main .section-head, main .result-dashboard, main .case-visual, main .case-copy, main .project-card, main .timeline article, main .about-copy, main .stack-panel, main .detail-hero-row, main .detail-metrics > div, main .reel-results > a, main .reel-results > article, main .workshop-feature, main .rs-portfolio-card, main .creative-gallery-heading, main .creative-design-item, main .rs-gallery-heading, main .rs-work, main .detail-chapter-list article, main .noga-screens figure, main .detail-website, main .footer h2");
+    const revealAnimations = new Set<Animation>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (motion.matches || typeof entry.target.animate !== "function") continue;
+        const delay = entry.target.matches(".case-copy, .stack-panel") ? 105 : 0;
+        const animation = entry.target.animate([
+          { opacity: .06, translate: "0 64px", scale: ".96" },
+          { opacity: 1, translate: "0 0", scale: "1" },
+        ], { duration: 950, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+        revealAnimations.add(animation);
+        animation.onfinish = animation.oncancel = () => revealAnimations.delete(animation);
+      }
+    }, { threshold: .04, rootMargin: "0px 0px -7% 0px" });
+    revealTargets.forEach(target => observer.observe(target));
+    let scrollFrame = 0;
+    const updateScrollProgress = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        const distance = document.documentElement.scrollHeight - innerHeight;
+        const progress = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+        document.documentElement.style.setProperty("--page-progress", String(progress));
+        scrollFrame = 0;
+      });
+    };
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    updateScrollProgress();
     const click = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
       const control = event.target.closest<HTMLElement>("main a, main button, main summary");
       if (!control || control.closest("[disabled]")) return;
-      if (!control.closest(".audio-controls") && soundRequested.current) playClick();
-      if (!motion.matches && typeof control.animate === "function" && control.matches(".button, .case-work-link, .result-switch button, .sound-toggle, .music-toggle, .brand-shortcuts a, .rs-gallery-controls button, .language-switch, .nav-cta")) {
+      if (!control.closest(".audio-controls")) {
+        if (soundRequested.current) playClick();
+        if (musicAutoStart.current && !musicRequested.current) enableMusic();
+      }
+      if (!motion.matches && typeof control.animate === "function") {
         control.animate(
-          [{ scale: "1" }, { scale: ".94", offset: .25 }, { scale: "1.035", offset: .68 }, { scale: "1" }],
-          { duration: 420, easing: "cubic-bezier(.2,.7,.25,1)" },
+          [{ scale: "1" }, { scale: ".90", offset: .22 }, { scale: "1.065", offset: .65 }, { scale: "1" }],
+          { duration: 540, easing: "cubic-bezier(.2,.7,.25,1)" },
         );
+        if (control.matches(".button, .case-work-link, .result-switch button, .audio-controls button, .brand-shortcuts a, .rs-gallery-controls button, .language-switch, .nav-cta, .result-link")) {
+          const bounds = control.getBoundingClientRect();
+          const ring = document.createElement("span");
+          ring.className = "button-ripple";
+          ring.style.left = `${event.detail ? event.clientX - bounds.left : bounds.width / 2}px`;
+          ring.style.top = `${event.detail ? event.clientY - bounds.top : bounds.height / 2}px`;
+          ring.style.width = ring.style.height = `${Math.max(bounds.width, bounds.height) * 2}px`;
+          control.appendChild(ring);
+          const pulse = ring.animate([{ transform: "translate(-50%, -50%) scale(0)", opacity: .65 }, { transform: "translate(-50%, -50%) scale(1)", opacity: 0 }], { duration: 650, easing: "cubic-bezier(.16,1,.3,1)" });
+          pulse.onfinish = pulse.oncancel = () => ring.remove();
+        }
       }
     };
     const updateMusic = () => {
@@ -160,6 +219,12 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
     document.addEventListener("ended", videoChange, true);
     updateMusic();
     return () => {
+      observer.disconnect();
+      revealAnimations.forEach(animation => animation.cancel());
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+      cancelAnimationFrame(scrollFrame);
+      document.documentElement.style.removeProperty("--page-progress");
       document.removeEventListener("click", click, true);
       document.removeEventListener("visibilitychange", updateMusic);
       document.removeEventListener("play", videoChange, true);
@@ -168,18 +233,18 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  return <AudioControls.Provider value={{ sound, music, toggleSound, toggleMusic }}>{children}<audio ref={track} preload="none" aria-hidden="true" hidden /></AudioControls.Provider>;
+  return <AudioControls.Provider value={{ sound, music, musicReady, toggleSound, toggleMusic }}>{children}<audio ref={track} preload="none" aria-hidden="true" hidden /></AudioControls.Provider>;
 }
 
 export function InteractionSound() {
   const t = useTranslation();
-  const { sound, music, toggleSound, toggleMusic } = useContext(AudioControls);
+  const { sound, music, musicReady, toggleSound, toggleMusic } = useContext(AudioControls);
   return <div className="audio-controls" role="group" aria-label={t("Audio controls")}>
     <button className="sound-toggle" type="button" aria-pressed={sound} onClick={toggleSound}>
       <span className="audio-icon" aria-hidden="true">{sound ? "◖))" : "◖×"}</span><span>{t(sound ? "Sound on" : "Sound off")}</span>
     </button>
     <button className="music-toggle" type="button" aria-pressed={music} onClick={toggleMusic}>
-      <span className="music-waves" aria-hidden="true"><i /><i /><i /></span><span>{t(music ? "Music on" : "Music off")}</span>
+      <span className="music-waves" aria-hidden="true"><i /><i /><i /></span><span>{t(music ? "Music on" : musicReady ? "Play music" : "Music off")}</span>
     </button>
   </div>;
 }
