@@ -109,3 +109,5 @@ Motion/audio follow-up: audible default click feedback unless visitor previously
 Owner requested RS media buying results at EGP 500K sales and EGP 50K advertising spend; main dashboard and case page display ~10x total-sales-to-spend, with reel performance retained in the video case study. Updated CV. Header audio switches moved to compact floating controls, and home portrait is circular.
 
 Design-focused bilingual About update. WhatsApp links use PORTFOLIO_CONTACT_PHONE on the server and fall back to email when unavailable. The phone number stays outside the repository. Check the production environment before confirming WhatsApp availability.
+
+Owner clarified the graphic design application was for an external form. The portfolio About copy now introduces Amr as a Digital Marketing Specialist in both languages. The WhatsApp greeting is general. Production requires PORTFOLIO_CONTACT_PHONE for WhatsApp.

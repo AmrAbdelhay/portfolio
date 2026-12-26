@@ -15,7 +15,7 @@ export default function Home({ content, phone }: { content: PortfolioContent; ph
   const nogaMetrics = caseStudies.find(study => study.slug === "noga")?.metrics ?? [];
   const email = "amr743366@gmail.com";
   const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
-  const greeting = t("Hi Amr, I saw your portfolio and would like to discuss a graphic design opportunity.");
+  const greeting = t("Hi Amr, I saw your portfolio and would like to discuss a project or work opportunity.");
   const whatsapp = phone ? `https://wa.me/20${phone.slice(1)}?text=${encodeURIComponent(greeting)}` : null;
   const whatsappLink = whatsapp && (
     <a className="button ghost whatsapp-link" href={whatsapp} target="_blank" rel="noopener noreferrer">
