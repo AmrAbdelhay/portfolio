@@ -23,9 +23,9 @@ export const details = {
     },
     aleem: {
         headline: "Content and design for business learning.",
-        intro: "For Aleem, I worked on the words and the visuals: Arabic educational and promotional content shaped for a Saudi audience. The designs below are selected examples of that work.",
+        intro: "For Aleem, I worked on the words and the visuals: educational and promotional content tailored for a Saudi audience. The designs below are selected examples of that work.",
         chapters: [
-            { number: "01", title: "Educational content", text: "Developed content angles and copy around business, professional learning, courses, and practical skills.", evidence: "Content concepts · Arabic copy · Course posts" },
+            { number: "01", title: "Educational content", text: "Developed content angles and copy around business, professional learning, courses, and practical skills.", evidence: "Content concepts · Copywriting · Course posts" },
             { number: "02", title: "Social design", text: "Turned topics and course messages into clear branded social visuals for Aleem's audience.", evidence: "Six selected designs below" },
         ],
     },

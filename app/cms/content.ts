@@ -75,6 +75,12 @@ export const contentSchema = z.object({
             }
             if (story?.intro.startsWith("Noga Home is the full story of a brand I built and operated myself.")) value.details[brand.slug] = structuredClone(details.noga);
         }
+        if (brand.template === "aleem" && value.details[brand.slug]?.intro === "For Aleem, I worked on the words and the visuals: Arabic educational and promotional content shaped for a Saudi audience. The designs below are selected examples of that work.") {
+            value.details[brand.slug].intro = details.aleem.intro;
+        }
+        if (brand.template === "aleem" && brand.summary === "Created Arabic educational content and social designs for business and professional learning, tailored to a Saudi audience.") {
+            brand.summary = caseStudies.find(study => study.slug === "aleem")!.summary;
+        }
         if (brand.template !== "rs") continue;
         for (const metric of brand.metrics) if (metric.label === "sales" && metric.value === "~EGP 200K") metric.value = "~EGP 300K";
         for (const chapter of value.details[brand.slug]?.chapters ?? []) {
@@ -83,7 +89,7 @@ export const contentSchema = z.object({
         }
         if (brand.role === "Sales → Operations → Marketing") brand.role = "Digital Marketing · Content · Design · Paid Media";
         if (/^Started in sales, generating approximately EGP (200|300)K/.test(brand.summary)) brand.summary = "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.";
-        if (brand.summary === "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.") brand.summary = "I managed paid media for financial accountant and tax workshops, wrote Arabic content, designed social posts, filmed and edited videos, and reported campaign performance.";
+        if (brand.summary === "I managed paid media for financial accountant and tax workshops, wrote Arabic content, designed social posts, filmed and edited videos, and reported campaign performance." || brand.summary === "Created content, social designs and video for RS, managed social media, and worked on paid campaigns and performance reporting.") brand.summary = "I managed paid media for financial accountant and tax workshops, wrote content, designed social posts, filmed and edited videos, and reported campaign performance.";
         if (brand.tags.join("|") === "Sales|Operations|Marketing|Design|Video") brand.tags = ["Content", "Design", "Video", "Paid Media"];
         const story = value.details[brand.slug];
         if (story?.headline === "Sales first. Then operations. Then marketing.") {
@@ -104,7 +110,7 @@ export const contentSchema = z.object({
     }
     for (const item of value.experience) if (item.company === "RS" && /^Approximately EGP (200|300)K in sales across three months/.test(item.description)) item.description = "Early experience in customer sales and operations, including Odoo ERP data entry and reporting, before moving into digital marketing.";
     for (const item of value.experience) {
-        if (item.company === "RS" && item.description === "Content, design, photography, video, social operations, paid media, and performance reporting.") item.description = "Media buying for financial accountant and tax workshops, Arabic content writing, social design, photography, video editing and performance reporting.";
+        if (item.company === "RS" && (item.description === "Media buying for financial accountant and tax workshops, Arabic content writing, social design, photography, video editing and performance reporting." || item.description === "Content, design, photography, video, social operations, paid media, and performance reporting.")) item.description = "Media buying for financial accountant and tax workshops, content writing, social design, photography, video editing and performance reporting.";
     }
     return value;
 }).superRefine((value, ctx) => {
@@ -117,7 +123,7 @@ export const contentSchema = z.object({
 });
 export type PortfolioContent = z.infer<typeof contentSchema>;
 export const defaultContent: PortfolioContent = contentSchema.parse({
-    profile: { name: "Amr Ahmed Abdelhay", location: "Cairo, Egypt · Open to opportunities", title: "Digital Marketing Specialist", headline: "I build brands", headlineSecond: "from the ground up.", intro: "with experience in paid media, Arabic content and video production.", portrait: "/amr-ahmed-abdelhay.jpeg", github: "https://github.com/AmrAbdelhay", about: "I’m Amr Ahmed Abdelhay, a digital marketing specialist with a background in sales and a degree in Management Information Systems from Modern Academy. I founded Noga Home and grew its distribution from Alexandria to customers across Egypt. At RS, I run Meta campaigns for accounting and tax workshops. I also write Arabic copy, design social media posts and edit short videos." },
+    profile: { name: "Amr Ahmed Abdelhay", location: "Cairo, Egypt · Open to opportunities", title: "Digital Marketing Specialist", headline: "I build brands", headlineSecond: "from the ground up.", intro: "with experience in paid media, content writing and video production.", portrait: "/amr-ahmed-abdelhay.jpeg", github: "https://github.com/AmrAbdelhay", about: "I’m Amr Ahmed Abdelhay, a digital marketing specialist with a background in sales and a degree in Management Information Systems from Modern Academy. I founded Noga Home and grew its distribution from Alexandria to customers across Egypt. At RS, I run Meta campaigns for accounting and tax workshops. I also write content, design social media posts and edit short videos." },
     nogaMetaScreens: [
         { image: "/work/noga/meta-campaigns.webp", label: "Meta Ads Manager · Campaign overview through 14 Dec 2026. The highlighted campaign generated 905 messaging conversations." },
         { image: "/work/noga/meta-ads.webp", label: "Four ads in the same campaign · EGP 2,609.37 spent, EGP 2.88 per conversation and 63,955 impressions." },
@@ -238,9 +244,11 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
         profile: live.profile ? {
             ...live.profile,
             title: live.profile.title === "Digital Marketing & Brand Growth Specialist" ? defaultContent.profile.title : live.profile.title,
-            intro: live.profile.intro === "connecting strategy, content, paid media, design, sales, and digital execution."
+            intro: live.profile.intro === "with experience in paid media, Arabic content and video production." ||
+                live.profile.intro === "connecting strategy, content, paid media, design, sales, and digital execution."
                 ? defaultContent.profile.intro : live.profile.intro,
-            about: live.profile.about === "With a 2020 degree in Management Information Systems from Modern Academy, I bring a business-first lens to creative work. I moved from sales and Odoo-based operations into end-to-end marketing—then expanded into brand design, short-form video, AI-assisted production, Flutter, and e-commerce development."
+            about: live.profile.about === "I’m Amr Ahmed Abdelhay, a digital marketing specialist with a background in sales and a degree in Management Information Systems from Modern Academy. I founded Noga Home and grew its distribution from Alexandria to customers across Egypt. At RS, I run Meta campaigns for accounting and tax workshops. I also write Arabic copy, design social media posts and edit short videos." ||
+                live.profile.about === "With a 2020 degree in Management Information Systems from Modern Academy, I bring a business-first lens to creative work. I moved from sales and Odoo-based operations into end-to-end marketing—then expanded into brand design, short-form video, AI-assisted production, Flutter, and e-commerce development."
                 ? defaultContent.profile.about
                 : typeof live.profile.about === "string"
                 ? live.profile.about.replace("With a 2020 degree in Management Information Systems,", "With a 2020 degree in Management Information Systems from Modern Academy,")

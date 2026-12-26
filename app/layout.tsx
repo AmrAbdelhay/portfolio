@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Amr Ahmed Abdelhay | Digital Marketing & Brand Growth",
-  description: "Explore Amr’s work in Meta advertising, Arabic content and video for Noga Home, RS and Aleem.",
+  description: "Explore Amr’s work in Meta advertising, content writing and video for Noga Home, RS and Aleem.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 

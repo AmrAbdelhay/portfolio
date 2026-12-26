@@ -61,7 +61,7 @@ y -= 18
 text('Cairo, Egypt | <a href="mailto:amr743366@gmail.com" color="#076555">amr743366@gmail.com</a> | <a href="https://github.com/AmrAbdelhay" color="#076555">GitHub</a> | <a href="https://amr-abdelhay.vercel.app" color="#076555">Portfolio</a> | <a href="https://noga-home-store.nogahome.workers.dev/" color="#076555">Noga Store</a>', 3)
 
 section("PROFILE")
-text("Digital marketer with hands-on experience in Meta media buying, Arabic content writing, graphic design, video editing and e-commerce. I combine creative execution with campaign reporting and direct experience building a brand from launch to nationwide distribution.", 4)
+text("Digital marketer with hands-on experience in Meta media buying, content writing, graphic design, video editing and e-commerce. I combine creative execution with campaign reporting and direct experience building a brand from launch to nationwide distribution.", 4)
 
 section("EXPERIENCE")
 role("Noga Home / Founder & Brand Growth Lead", "2025 - Present", [
@@ -70,14 +70,14 @@ role("Noga Home / Founder & Brand Growth Lead", "2025 - Present", [
     "Across 26 Meta messaging campaigns, recorded <b>4,623 conversations</b> at an average cost of <b>EGP 3.87</b> (Aug 2025-Nov 2026). Designed and developed the online store and order management dashboard (in development)."
 ])
 role("RS / Digital Marketing & Brand Growth Specialist", "Jul 2024 - Present", [
-    "Worked as a media buyer on paid campaigns for financial accountant and tax workshops. Produced Arabic copy, social designs, photography, video edits and performance reports.",
+    "Worked as a media buyer on paid campaigns for financial accountant and tax workshops. Wrote campaign copy, designed social posts, photographed events, edited videos and prepared performance reports.",
     "Filmed and edited a student testimonial and wrote its caption. The reel reached <b>742K views (organic + paid)</b>. Wrote the caption for a cash flow workshop reel that reached <b>124K organic views</b>. Reported RS sales of <b>EGP 500K</b> with <b>EGP 50K</b> in ad spend (~10x sales to spend)."
 ])
 role("Ninja / Content & E-commerce", "Selected work", [
     "Created brand content and built an e-commerce website using EasyOrder."
 ])
 role("Aleem / Content & Social Media", "Selected work", [
-    "Wrote Arabic educational and promotional content and designed social posts for a Saudi business-learning audience."
+    "Wrote educational and promotional content and designed social posts for a Saudi business-learning audience."
 ])
 role("RS / Sales & Operations", "Feb - Jul 2024", [
     "Generated approximately <b>EGP 300K in sales</b> in three months, then handled customer operations, Odoo data entry and reporting."

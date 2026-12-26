@@ -111,3 +111,5 @@ Owner requested RS media buying results at EGP 500K sales and EGP 50K advertisin
 Design-focused bilingual About update. WhatsApp links use PORTFOLIO_CONTACT_PHONE on the server and fall back to email when unavailable. The phone number stays outside the repository. Check the production environment before confirming WhatsApp availability.
 
 Owner clarified the graphic design application was for an external form. The portfolio About copy now introduces Amr as a Digital Marketing Specialist in both languages. The WhatsApp greeting is general. Production requires PORTFOLIO_CONTACT_PHONE for WhatsApp.
+
+Generalized content writing in the bilingual portfolio and CV. The updated PDF download uses a versioned URL and a distinct filename. RS earlier sales are EGP 300K. Production WhatsApp still requires the PORTFOLIO_CONTACT_PHONE setting and a redeployment.
