@@ -49,12 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { caseStudies, details, aleemDesigns, nogaMetaScreens, nogaAdminScreens, nogaDesigns, rsWorks, rsDesigns, rsCampaigns, rsContent, brandPlatforms } = await publishedContent();
+  const { projects, caseStudies, details, aleemDesigns, nogaMetaScreens, nogaAdminScreens, nogaDesigns, rsWorks, rsDesigns, rsCampaigns, rsContent, brandPlatforms } = await publishedContent();
   if (!Object.hasOwn(details, slug) || !caseStudies.some(item => item.slug === slug)) notFound();
   const detail = details[slug as keyof typeof details];
   const study = caseStudies.find((item) => item.slug === slug)!;
   const t = translator(await isArabic());
   const noga = study.template === "noga";
+  const operations = projects.find(project => project.title === "RS Operations" && project.status === "live");
   const rsResults = rsPerformance(study.metrics);
   const nogaResults = nogaPerformance(study.metrics);
   return <main className={noga ? "detail-page noga-brief" : "detail-page"} style={{ "--detail-accent": study.accent } as React.CSSProperties}>
@@ -82,7 +83,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     <header className="detail-hero shell"><div className="detail-overline">CASE STUDY / {t(study.market)} / {t(study.period)}</div><div className="detail-hero-row"><div><h1>{study.name}<span>{t(detail.headline)}</span></h1><p>{t(detail.intro)}</p><BrandSocials slug={slug} name={study.name} platforms={brandPlatforms} /></div><img src={study.image} alt={`${study.name} logo`} /></div><div className="detail-tags">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div></header>
       {study.template !== "rs" && !!study.metrics.length && <section className="detail-metrics shell" aria-label="Selected results">{study.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{t(metric.label)}</span></div>)}</section>}
     </>}
-    {study.template === "rs" && <>{rsResults.metrics.length > 0 && <section className="detail-metrics shell" aria-label={t("Media buying results")}>{rsResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}{rsResults.hasRoas && <p>{t(blendedRoasNote)}</p>}</section>}<nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
+    {study.template === "rs" && <>{rsResults.metrics.length > 0 && <section className="detail-metrics shell" aria-label={t("Media buying results")}>{rsResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}{rsResults.hasRoas && <p>{t(blendedRoasNote)}</p>}</section>}<nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}{operations && <a href="#rs-operations">{operations.title}</a>}</nav>
       <div className="shell"><div className="reel-results">
         {rsWorks.filter(work => work.views && work.badge && work.role && work.url).slice(0,2).map(work =>
           <a key={work.id} href={work.url} target="_blank" rel="noreferrer">
@@ -92,6 +93,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <small>{t(work.note)}</small>
           </a>)}
       </div></div>
+      {operations && <section className="rs-section shell" id="rs-operations">
+        <h2>{operations.title}</h2>
+        <p className="rs-section-intro">{t(operations.description)}</p>
+      </section>}
       <RSPortfolio designs={rsDesigns} campaigns={rsCampaigns} content={rsContent} />{!!rsWorks.length && <RSGallery works={rsWorks} />}</>}
     {!noga && <section className="detail-chapters shell"><div className="section-label"><span>01</span> {t("My work at")} {study.name}</div><div className="detail-chapter-list">{detail.chapters.filter(chapter => study.template !== "rs" || !/^(Sales|Operations) ·/.test(chapter.title)).map(chapter => <article key={chapter.number}><span className="chapter-number">{chapter.number}</span><div><h2>{t(chapter.title)}</h2><p>{t(chapter.text)}</p><small>{t(chapter.evidence)}</small></div></article>)}</div></section>}
     {study.template === "rs" && <details className="rs-history shell"><summary>{t("Earlier experience · Sales & operations")}</summary><div className="detail-chapter-list">{detail.chapters.filter(chapter => /^(Sales|Operations) ·/.test(chapter.title)).map(chapter => <article key={chapter.number}><div><h2>{t(chapter.title)}</h2><p>{t(chapter.text)}</p><small>{t(chapter.evidence)}</small></div></article>)}</div></details>}

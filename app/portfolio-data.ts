@@ -15,6 +15,17 @@ export const caseStudies = [
   { name: "Aleem", slug: "aleem", monogram: "A", image: "/work/brands/aleem-logo.png", market: "Business education · Saudi Arabia", period: "Selected work", role: "Content & Design", summary: "Created educational content and social designs for business and professional learning, tailored to a Saudi audience.", tags: ["Content", "Design", "Saudi market"], accent: "#1b777b", assetHint: "Business education for the Saudi market" },
 ];
 
+export const rsOperationsProject = {
+  title: "RS Operations",
+  short: "RS Operations",
+  image: "",
+  category: "Development",
+  description: "I built a workshop management system for RS that brings attendance, payments and certificates together for each group. It flags outstanding balances and matches form responses to participant records by phone number, so staff can issue certificates without cross-checking spreadsheets.",
+  tone: "blue",
+  status: "live",
+  link: "",
+} as const;
+
 export const projects = [
   { title: "Noga Home Identity", short: "BRAND / 01", image: "/work/brands/noga-logo.png", category: "Brand", description: "From the brand identity to product creative and the customer experience.", tone: "lime", status: "live", link: "/work/noga" },
   { title: "Noga Paid Growth", short: "META / 02", image: "", category: "Paid Media", description: "Campaigns, customer conversations, order outcomes, and direct selling.", tone: "blue", status: "live", link: "/work/noga" },
@@ -25,6 +36,7 @@ export const projects = [
   { title: "Flutter Note App", short: "APP / 06", image: "", category: "Development", description: "A focused Flutter note-taking application.", tone: "cyan", status: "live", link: "https://github.com/AmrAbdelhay/NoteApp" },
   { title: "Flutter Application", short: "APP / 07", image: "", category: "Development", description: "Selected mobile application project built with Flutter.", tone: "navy", status: "live", link: "https://github.com/AmrAbdelhay/Flutter-App" },
   { title: "E-commerce Project", short: "CODE / 08", image: "", category: "Development", description: "A commerce-focused web development project.", tone: "gold", status: "live", link: "https://github.com/AmrAbdelhay/e-commerce" },
+  rsOperationsProject,
 ];
 
 export const experience = [

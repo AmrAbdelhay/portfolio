@@ -92,6 +92,7 @@ const arabic: Record<string, string> = {
   "Browse campaigns, design work and software projects.": "تصفّح الحملات والتصميمات والمشاريع البرمجية.",
   "All": "الكل",
   "Web & app development": "تطوير المواقع والتطبيقات",
+  "I built a workshop management system for RS that brings attendance, payments and certificates together for each group. It flags outstanding balances and matches form responses to participant records by phone number, so staff can issue certificates without cross-checking spreadsheets.": "طوّرت لفريق RS نظام لإدارة الورش يجمع الحضور والمدفوعات والشهادات لكل مجموعة في مكان واحد. النظام بيوضّح المبالغ المتبقية على كل متدرب، وبيربط ردود الاستمارة ببياناته من خلال رقم الموبايل، عشان الفريق يقدر يصدر الشهادات من غير ما يراجع أكتر من شيت.",
   "A path built across operations, sales, creativity, and growth.": "مسيرتي من المبيعات والعمليات إلى التسويق وصناعة المحتوى.",
   "Business thinking.": "فهم للسوق.",
   "Creative execution.": "تنفيذ إبداعي.",

@@ -307,3 +307,14 @@ test('RS media buying spend upgrades version-one results and calculates blended 
   assert.equal(result.spendValue, 50000);
   assert.deepEqual(rsPerformance(metrics.filter(metric => metric.label !== 'Reported ad spend')).metrics.map(metric => metric.value), ['~EGP 500K']);
 });
+
+test('RS Operations joins older project lists once and respects later removal', () => {
+  const old = structuredClone(defaultContent);
+  delete old.projectsVersion;
+  old.projects = old.projects.filter(project => project.title !== 'RS Operations');
+  const updated = mergePortfolioContent(old);
+  assert.equal(updated.projects.filter(project => project.title === 'RS Operations').length, 1);
+  assert.deepEqual(mergePortfolioContent(updated).projects, updated.projects);
+  updated.projects = old.projects;
+  assert.deepEqual(mergePortfolioContent(updated).projects, old.projects);
+});

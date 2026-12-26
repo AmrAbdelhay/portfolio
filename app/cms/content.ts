@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { caseStudies, projects, services, experience, stack, aleemDesigns } from "../portfolio-data";
+import { caseStudies, projects, services, experience, stack, aleemDesigns, rsOperationsProject } from "../portfolio-data";
 import { details } from "./case-details";
 import { rsWorks } from "./rs-data";
 import { rsDesigns as newRSDesigns, rsDesignPosts } from "./rs-designs";
@@ -19,6 +19,7 @@ export const contentSchema = z.object({
     projects: z.array(z.object({ title: text, short: text, image: url, category: text, description: text, tone: z.enum(["lime", "blue", "orange", "cyan", "violet", "rose", "navy", "gold"]), status: z.enum(["live", "placeholder"]), link: url.default("") })).max(200),
     resultsVersion: z.number().int().min(0).default(2),
     experienceVersion: z.number().int().min(0).default(1),
+    projectsVersion: z.number().int().min(0).default(1),
     experience: z.array(z.object({ period: text, role: text, company: text, description: text })).max(50),
     stack: z.array(z.object({ name: text, items: z.array(text) })).max(50),
     aleemDesigns: z.array(z.object({ image: url, label: text })).max(200),
@@ -256,6 +257,10 @@ export function mergePortfolioContent(document: unknown): PortfolioContent {
         } : defaultContent.profile,
         resultsVersion: Math.max(live.resultsVersion ?? 0, defaultContent.resultsVersion),
         experienceVersion: Math.max(live.experienceVersion ?? 0, defaultContent.experienceVersion),
+        projectsVersion: Math.max(live.projectsVersion ?? 0, defaultContent.projectsVersion),
+        projects: live.projects && (live.projectsVersion ?? 0) < 1 && !live.projects.some(item => item.title === rsOperationsProject.title) && live.projects.length < 200
+            ? [...live.projects, rsOperationsProject]
+            : live.projects ?? defaultContent.projects,
         experience: live.experience && (live.experienceVersion ?? 0) < 1 && !live.experience.some(item => item.company.toLowerCase() === "ninja") && live.experience.length < 50
             ? [...live.experience, ...defaultContent.experience.filter(item => item.company === "Ninja")]
             : live.experience ?? defaultContent.experience,

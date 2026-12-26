@@ -116,3 +116,6 @@ Generalized content writing in the bilingual portfolio and CV. The updated PDF d
 
 ### Marketing reporting labels
 The results dashboard, case studies and CV use estimated blended ROAS for Noga Home (12x) and RS (10x). These estimates use all-channel revenue and ad spend. Keep platform-specific messaging results separate and preserve the existing CMS metric keys.
+
+### RS Operations
+The Development section and /work/rs#rs-operations display the same bilingual workshop management project. The projectsVersion upgrade adds it once to older CMS documents. The public project description omits the private staff dashboard and participant records.

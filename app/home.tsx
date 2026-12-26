@@ -153,6 +153,13 @@ function ProjectGrid({ items }: { items: PortfolioContent["projects"] }) {
           {items.map((project) => {
             const paid = project.title === "Noga Paid Growth" && project.link === "/work/noga";
             const image = project.image || (paid ? "/work/noga/meta-campaigns.webp" : project.title === "Noga Home Store" ? "/work/noga/store-overview.webp" : "");
+            if (project.title === "RS Operations" && !image && !project.link) {
+              return <article className="project-card project-summary" key={project.title}>
+                <div className="project-info">
+                  <div><h3>{project.title}</h3><p>{t(project.description)}</p></div>
+                </div>
+              </article>;
+            }
             if (!image && project.link?.startsWith("https://github.com/")) {
               return <a className="project-card code-project" key={project.title} href={project.link} target="_blank" rel="noreferrer">
                 <div className="project-info">
