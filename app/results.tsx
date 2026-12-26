@@ -20,7 +20,7 @@ export default function Results({ studies }: { studies: PortfolioContent["caseSt
   return <div className="result-dashboard" style={{ "--result-accent": study.accent } as React.CSSProperties}>
     <div className="result-toolbar">
       <div className="result-switch" data-active={brands.indexOf(study)} data-count={brands.length} role="group" aria-label={t("Selected case studies")}>{brands.map(brand => <button key={brand.slug} type="button" aria-pressed={study.slug === brand.slug} onClick={() => select(brand.slug)}>{brand.name}</button>)}</div>
-      <Link className="result-link" href={`/work/${study.slug}`}>{t("View case study ↗")}</Link>
+      <Link prefetch className="result-link" href={`/work/${study.slug}`}>{t("View case study ↗")}</Link>
     </div>
     <div className="result-panel" key={study.slug}>
       <h3>{t(noga ? "From Alexandria to nationwide distribution" : "Media buying & campaign performance")}</h3>

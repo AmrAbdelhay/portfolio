@@ -82,9 +82,9 @@ export default function Home({ content, phone }: { content: PortfolioContent; ph
       <section className="case-section shell" id="work">
         <div className="section-head"><div className="section-label"><span>02</span> {t("Selected case studies")}</div><p>{t("How I built a brand, marketed financial services and wrote for Saudi learners.")}</p></div>
         <nav className="brand-shortcuts" aria-label="Open a case study">
-          {caseStudies.map(study => <Link key={study.slug} href={`/work/${study.slug}`}>{study.name} ↗</Link>)}
-          {caseStudies.some(study => study.slug === "rs") && <Link href="/work/rs#rs-creative">{t("RS videos ↗")}</Link>}
-          {caseStudies.some(study => study.slug === "noga") && <Link href="/work/noga#noga-creative">{t("Noga videos ↗")}</Link>}
+          {caseStudies.map(study => <Link prefetch key={study.slug} href={`/work/${study.slug}`}>{study.name} ↗</Link>)}
+          {caseStudies.some(study => study.slug === "rs") && <Link prefetch href="/work/rs#rs-creative">{t("RS videos ↗")}</Link>}
+          {caseStudies.some(study => study.slug === "noga") && <Link prefetch href="/work/noga#noga-creative">{t("Noga videos ↗")}</Link>}
         </nav>
         <div className="case-list">
           {caseStudies.map((study, index) => (
@@ -98,7 +98,7 @@ export default function Home({ content, phone }: { content: PortfolioContent; ph
                 <div className="case-meta"><span>{t(study.market)}</span><span>{t(study.period)}</span></div><h2>{study.name}</h2><h3>{study.role}</h3><p>{t(study.summary)}</p>
                 <div className="tag-row">{study.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 {study.slug !== "noga" && study.slug !== "rs" && !!study.metrics.length && <div className="mini-metrics">{study.metrics.map((metric) => <div key={metric.label}><strong dir="ltr">{metric.value}</strong><span>{t(metric.label)}</span></div>)}</div>}
-                <Link className="case-work-link" href={`/work/${study.slug}`}>{t("Explore the full")} {study.name} {t("story ↗")}</Link>
+                <Link prefetch className="case-work-link" href={`/work/${study.slug}`}>{t("Explore the full")} {study.name} {t("story ↗")}</Link>
               </div>
             </article>
           ))}

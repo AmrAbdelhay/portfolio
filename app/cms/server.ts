@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { cache } from "react";
 import { defaultContent, mergePortfolioContent } from "./content";
 export function database(token?: string) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -7,7 +8,7 @@ export function database(token?: string) {
         throw new Error("Supabase connection is not configured");
     return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: token ? { Authorization: `Bearer ${token}` } : {}, fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) } });
 }
-export async function publishedContent() {
+export const publishedContent = cache(async () => {
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL)
         return defaultContent;
     try {
@@ -22,7 +23,7 @@ export async function publishedContent() {
         console.error("Published portfolio content unavailable; using bundled content.");
         return defaultContent;
     }
-}
+});
 export async function requireAdmin(request: Request) {
     const token = request.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];
     if (!token)

@@ -59,7 +59,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const rsResults = rsPerformance(study.metrics);
   const nogaResults = nogaPerformance(study.metrics);
   return <main className={noga ? "detail-page noga-brief" : "detail-page"} style={{ "--detail-accent": study.accent } as React.CSSProperties}>
-    <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link className="detail-back" href="/#work">{t("← All case studies")}</Link><LanguageSwitch /></nav>
+    <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link prefetch className="detail-back" href="/#work">{t("← All case studies")}</Link><LanguageSwitch /></nav>
     {noga ? <>
       <header className="detail-hero shell" id="noga-journey">
         <div className="detail-overline">{t(study.market)} · {t(study.period)}</div>
@@ -129,6 +129,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <NogaScreens id="noga-admin" title={t("Store admin dashboard")} images={nogaAdminScreens.map(item => ({ ...item, label: t(item.label) }))} />
       </details>}
     </>}
-    <footer className="detail-footer shell"><Link href="/#work">{t("← Back to all work")}</Link><Link href="/#contact">{t("Contact Amr")}</Link><a href="/Amr-Abdelhay-CV.pdf?v=marketing-metrics" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a></footer>
+    <footer className="detail-footer shell"><Link prefetch href="/#work">{t("← Back to all work")}</Link><Link href="/#contact">{t("Contact Amr")}</Link><a href="/Amr-Abdelhay-CV.pdf?v=marketing-metrics" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a></footer>
   </main>;
 }

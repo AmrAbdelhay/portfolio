@@ -18,7 +18,7 @@ export function Count({ value }: { value: string }) {
       observer.disconnect();
       const start = performance.now();
       const animate = (now: number) => {
-        const progress = Math.min(1, (now - start) / 1100);
+        const progress = Math.min(1, (now - start) / 320);
         const number = target * (1 - Math.pow(1 - progress, 3));
         setDisplay(progress === 1 ? value : match[1] + number.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (match[3] || ""));
         if (progress < 1) frame = requestAnimationFrame(animate);
@@ -151,11 +151,10 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
         if (motion.matches || typeof entry.target.animate !== "function") continue;
-        const delay = entry.target.matches(".case-copy, .stack-panel") ? 105 : 0;
         const animation = entry.target.animate([
-          { opacity: .06, translate: "0 64px", scale: ".96" },
-          { opacity: 1, translate: "0 0", scale: "1" },
-        ], { duration: 950, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+          { opacity: .85, translate: "0 8px" },
+          { opacity: 1, translate: "0 0" },
+        ], { duration: 180, easing: "ease-out" });
         revealAnimations.add(animation);
         animation.onfinish = animation.oncancel = () => revealAnimations.delete(animation);
       }
@@ -184,8 +183,8 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
       }
       if (!motion.matches && typeof control.animate === "function") {
         control.animate(
-          [{ scale: "1" }, { scale: ".90", offset: .22 }, { scale: "1.065", offset: .65 }, { scale: "1" }],
-          { duration: 540, easing: "cubic-bezier(.2,.7,.25,1)" },
+          [{ scale: ".97" }, { scale: "1" }],
+          { duration: 120, easing: "ease-out" },
         );
         if (control.matches(".button, .case-work-link, .result-switch button, .audio-controls button, .brand-shortcuts a, .rs-gallery-controls button, .language-switch, .nav-cta, .result-link")) {
           const bounds = control.getBoundingClientRect();
@@ -195,7 +194,7 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
           ring.style.top = `${event.detail ? event.clientY - bounds.top : bounds.height / 2}px`;
           ring.style.width = ring.style.height = `${Math.max(bounds.width, bounds.height) * 2}px`;
           control.appendChild(ring);
-          const pulse = ring.animate([{ transform: "translate(-50%, -50%) scale(0)", opacity: .65 }, { transform: "translate(-50%, -50%) scale(1)", opacity: 0 }], { duration: 650, easing: "cubic-bezier(.16,1,.3,1)" });
+          const pulse = ring.animate([{ transform: "translate(-50%, -50%) scale(0)", opacity: .4 }, { transform: "translate(-50%, -50%) scale(1)", opacity: 0 }], { duration: 180, easing: "ease-out" });
           pulse.onfinish = pulse.oncancel = () => ring.remove();
         }
       }

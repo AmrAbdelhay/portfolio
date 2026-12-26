@@ -119,3 +119,6 @@ The results dashboard, case studies and CV use estimated blended ROAS for Noga H
 
 ### RS Operations
 The Development section and /work/rs#rs-operations display the same bilingual workshop management project. The projectsVersion upgrade adds it once to older CMS documents. The public project description omits the private staff dashboard and participant records.
+
+### Navigation and motion
+Section links and manual gallery controls jump directly to their target. Case study links prefetch in production. React cache shares published content within one request. The click effect takes 120 ms and section reveals take 180 ms.

@@ -20,7 +20,7 @@ export default function RSGallery({ works = rsWorks, brand = "RS" }: { works?: V
   const timer=window.setInterval(()=>{ const n=rail.current; if(!n || document.hidden || n.scrollWidth<=n.clientWidth+2)return; n.scrollTo({left:n.scrollLeft>=n.scrollWidth-n.clientWidth-8?0:n.scrollLeft+n.clientWidth*.85,behavior:"smooth"}); },5500);
   return ()=>window.clearInterval(timer);
  },[paused,playing,hovered,focused,reduced]);
- function move(direction:number){setPaused(true);rail.current?.scrollBy({left:direction*rail.current.clientWidth*.85,behavior:reduced?"auto":"smooth"});}
+ function move(direction:number){setPaused(true);rail.current?.scrollBy({left:direction*rail.current.clientWidth*.85,behavior:"instant"});}
  return <section className="rs-gallery shell" id={brand === "RS" ? "rs-creative" : "noga-creative"} aria-label={`${brand} video and creative gallery`}>
   <div className="section-label"><span>02</span> {t("Selected creative /")} {brand}</div>
   <div className="rs-gallery-heading"><div><h2>{t("Stories in motion.")}</h2><p>{t(brand === "RS" ? "Workshop moments. Real experiences. Visible engagement." : "Video ads and short-form creative for Noga Home.")}</p></div><div className="rs-gallery-controls"><button onClick={()=>move(-1)} aria-label="Previous work">←</button><button onClick={()=>setPaused(!paused)} aria-pressed={paused}>{t(paused?"Resume slides":"Pause slides")}</button><button onClick={()=>move(1)} aria-label="Next work">→</button></div></div>
