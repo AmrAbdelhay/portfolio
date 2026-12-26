@@ -6,14 +6,29 @@ function parseMoney(metric?: Metric) {
   return Number(match[1].replaceAll(",", "")) * (match[2] === "M" ? 1000000 : match[2] === "K" ? 1000 : 1);
 }
 
+export const blendedRoasNote = "Blended ROAS includes revenue from all sales channels.";
+
+export function nogaPerformance(source: Metric[]) {
+  const sales = source.find(metric => metric.label === "Sales revenue");
+  return performance(sales, { label: "Ad spend", value: "~EGP 50K" }, sales?.value === "EGP 600K");
+}
+
 export function rsPerformance(source: Metric[]) {
-  const sales = source.find(metric => metric.label === "Reported sales achieved");
-  const spend = source.find(metric => metric.label === "Reported ad spend");
+  return performance(
+    source.find(metric => metric.label === "Reported sales achieved"),
+    source.find(metric => metric.label === "Reported ad spend")
+  );
+}
+
+function performance(sales?: Metric, spend?: Metric, includeRoas = true) {
   const salesValue = parseMoney(sales);
   const spendValue = parseMoney(spend);
-  const metrics = [sales, spend].filter((metric): metric is Metric => !!metric);
-  if (salesValue > 0 && spendValue > 0) {
-    metrics.push({ value: `~${Number((salesValue / spendValue).toFixed(1))}×`, label: "Total sales / ad spend" });
+  const metrics: Metric[] = [];
+  if (sales) metrics.push({ value: sales.value, label: "Revenue (est.)" });
+  if (spend) metrics.push({ value: spend.value, label: "Ad Spend (est.)" });
+  const hasRoas = includeRoas && salesValue > 0 && spendValue > 0;
+  if (hasRoas) {
+    metrics.push({ value: `~${Number((salesValue / spendValue).toFixed(1))}×`, label: "Blended ROAS (est.)" });
   }
-  return { metrics, salesValue, spendValue };
+  return { metrics, salesValue, spendValue, hasRoas };
 }

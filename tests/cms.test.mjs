@@ -290,8 +290,8 @@ test('latest reported sales figures upgrade old published documents once', () =>
   assert.deepEqual(mergePortfolioContent(updated).caseStudies, updated.caseStudies);
 });
 
-test('RS media buying spend upgrades version-one results and calculates the sales-to-spend ratio', async () => {
-  const { rsPerformance } = await import('../app/performance.ts');
+test('RS media buying spend upgrades version-one results and calculates blended ROAS', async () => {
+  const { nogaPerformance, rsPerformance } = await import('../app/performance.ts');
   const legacy = structuredClone(defaultContent);
   legacy.resultsVersion = 1;
   const rs = legacy.caseStudies.find(item => item.slug === 'rs');
@@ -300,6 +300,9 @@ test('RS media buying spend upgrades version-one results and calculates the sale
   const metrics = updated.caseStudies.find(item => item.slug === 'rs').metrics;
   const result = rsPerformance(metrics);
   assert.deepEqual(result.metrics.map(metric => metric.value), ['~EGP 500K', '~EGP 50K', '~10×']);
+  assert.deepEqual(result.metrics.map(metric => metric.label), ['Revenue (est.)', 'Ad Spend (est.)', 'Blended ROAS (est.)']);
+  const noga = updated.caseStudies.find(item => item.slug === 'noga');
+  assert.deepEqual(nogaPerformance(noga.metrics).metrics.at(-1), { label: 'Blended ROAS (est.)', value: '~12×' });
   assert.equal(result.salesValue, 500000);
   assert.equal(result.spendValue, 50000);
   assert.deepEqual(rsPerformance(metrics.filter(metric => metric.label !== 'Reported ad spend')).metrics.map(metric => metric.value), ['~EGP 500K']);

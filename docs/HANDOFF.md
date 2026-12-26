@@ -113,3 +113,6 @@ Design-focused bilingual About update. WhatsApp links use PORTFOLIO_CONTACT_PHON
 Owner clarified the graphic design application was for an external form. The portfolio About copy now introduces Amr as a Digital Marketing Specialist in both languages. The WhatsApp greeting is general. Production requires PORTFOLIO_CONTACT_PHONE for WhatsApp.
 
 Generalized content writing in the bilingual portfolio and CV. The updated PDF download uses a versioned URL and a distinct filename. RS earlier sales are EGP 300K. Production WhatsApp still requires the PORTFOLIO_CONTACT_PHONE setting and a redeployment.
+
+### Marketing reporting labels
+The results dashboard, case studies and CV use estimated blended ROAS for Noga Home (12x) and RS (10x). These estimates use all-channel revenue and ad spend. Keep platform-specific messaging results separate and preserve the existing CMS metric keys.

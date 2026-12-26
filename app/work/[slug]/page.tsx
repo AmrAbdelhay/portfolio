@@ -2,7 +2,7 @@ import { isArabic } from "../../locale";
 import { translator } from "../../translations";
 import { LanguageSwitch } from "../../language";
 import { Count } from "../../interaction";
-import { rsPerformance } from "../../performance";
+import { blendedRoasNote, nogaPerformance, rsPerformance } from "../../performance";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -56,7 +56,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const t = translator(await isArabic());
   const noga = study.template === "noga";
   const rsResults = rsPerformance(study.metrics);
-  const sales = study.metrics.find(metric => metric.label === "Sales revenue");
+  const nogaResults = nogaPerformance(study.metrics);
   return <main className={noga ? "detail-page noga-brief" : "detail-page"} style={{ "--detail-accent": study.accent } as React.CSSProperties}>
     <nav className="nav shell" aria-label="Case study navigation"><Link className="brand-mark" href="/" aria-label="Portfolio home">AA</Link><Link className="detail-back" href="/#work">{t("← All case studies")}</Link><LanguageSwitch /></nav>
     {noga ? <>
@@ -72,19 +72,17 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </div>
       </header>
       <section className="detail-metrics shell" id="noga-messaging" aria-label="Selected results">
-        {sales && <div><Count value={sales.value} /><span>{t("Estimated total brand sales")}</span></div>}
-        <div><Count value="~EGP 50K" /><span>{t("Estimated ad spend")}</span></div>
-        {sales?.value === "EGP 600K" && <div><Count value="~12×" /><span>{t("Total sales / ad spend")}</span></div>}
-        <div><Count value="600–700" /><span>{t("Estimated customer orders")}</span></div>
-        <div><Count value="4,623" /><span>{t("Conversations started via Meta ads")}</span></div>
-        <div><Count value="EGP 3.87" /><span>{t("Average cost per conversation")}</span></div>
-        <p>{t("Sales and orders are owner estimates. Messaging results from 26 Meta campaigns · 17 Aug 2025 to 10 Nov 2026.")} <a href="#noga-meta">{t("View ad screenshots ↓")}</a></p>
+        {nogaResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}
+        <div><Count value="600–700" /><span>{t("Orders (est.)")}</span></div>
+        <div><Count value="4,623" /><span>{t("Messaging Conversations Started")}</span></div>
+        <div><Count value="EGP 3.87" /><span>{t("Cost per Messaging Conversation")}</span></div>
+        <p>{nogaResults.hasRoas && <>{t(blendedRoasNote)} </>}{t("Messaging results from 26 Meta campaigns · 17 Aug 2025 to 10 Nov 2026.")} <a href="#noga-meta">{t("View ad screenshots ↓")}</a></p>
       </section>
     </> : <>
     <header className="detail-hero shell"><div className="detail-overline">CASE STUDY / {t(study.market)} / {t(study.period)}</div><div className="detail-hero-row"><div><h1>{study.name}<span>{t(detail.headline)}</span></h1><p>{t(detail.intro)}</p><BrandSocials slug={slug} name={study.name} platforms={brandPlatforms} /></div><img src={study.image} alt={`${study.name} logo`} /></div><div className="detail-tags">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div></header>
       {study.template !== "rs" && !!study.metrics.length && <section className="detail-metrics shell" aria-label="Selected results">{study.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{t(metric.label)}</span></div>)}</section>}
     </>}
-    {study.template === "rs" && <>{rsResults.metrics.length > 0 && <section className="detail-metrics shell" aria-label={t("Media buying results")}>{rsResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}<p>{t("Reported sales and advertising spend for RS.")}</p></section>}<nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
+    {study.template === "rs" && <>{rsResults.metrics.length > 0 && <section className="detail-metrics shell" aria-label={t("Media buying results")}>{rsResults.metrics.map(metric => <div key={metric.label}><Count value={metric.value} /><span>{t(metric.label)}</span></div>)}{rsResults.hasRoas && <p>{t(blendedRoasNote)}</p>}</section>}<nav className="rs-section-nav shell" aria-label="RS work categories">{!!rsDesigns.length && <a href="#rs-designs">{t("Designs")}</a>}{!!rsWorks.length && <a href="#rs-creative">{t("Videos")}</a>}<a href="#rs-campaigns">{t("Campaign results")}</a>{!!rsContent.length && <a href="#rs-content">{t("Content writing")}</a>}</nav>
       <div className="shell"><div className="reel-results">
         {rsWorks.filter(work => work.views && work.badge && work.role && work.url).slice(0,2).map(work =>
           <a key={work.id} href={work.url} target="_blank" rel="noreferrer">
@@ -126,6 +124,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         <NogaScreens id="noga-admin" title={t("Store admin dashboard")} images={nogaAdminScreens.map(item => ({ ...item, label: t(item.label) }))} />
       </details>}
     </>}
-    <footer className="detail-footer shell"><Link href="/#work">{t("← Back to all work")}</Link><Link href="/#contact">{t("Contact Amr")}</Link><a href="/Amr-Abdelhay-CV.pdf?v=content-writing" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a></footer>
+    <footer className="detail-footer shell"><Link href="/#work">{t("← Back to all work")}</Link><Link href="/#contact">{t("Contact Amr")}</Link><a href="/Amr-Abdelhay-CV.pdf?v=marketing-metrics" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a></footer>
   </main>;
 }

@@ -50,7 +50,7 @@ export default function Home({ content, phone }: { content: PortfolioContent; ph
       <nav className="nav shell" aria-label="Primary navigation">
         <a className="brand-mark" href="#" aria-label="Amr Ahmed Abdelhay, home">AA</a>
         <div className="nav-links"><a href="#work">{t("Work")}</a><a href="#library">{t("Development")}</a><a href="#experience">{t("Experience")}</a><a href="#about">{t("About")}</a></div>
-        <a className="nav-cta" href="/Amr-Abdelhay-CV.pdf?v=content-writing" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV")} <span aria-hidden="true">↓</span></a>
+        <a className="nav-cta" href="/Amr-Abdelhay-CV.pdf?v=marketing-metrics" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV")} <span aria-hidden="true">↓</span></a>
         <LanguageSwitch />
       </nav>
 
@@ -130,7 +130,7 @@ export default function Home({ content, phone }: { content: PortfolioContent; ph
       </section>
 
       <footer id="contact" className="footer shell"><p>{t("Open to digital marketing and brand growth roles.")}</p><h2>{t("Amr Ahmed Abdelhay")}</h2>{whatsappLink && <div className="whatsapp-contact">{whatsappLink}</div>}
-        <div className="footer-links"><a href={gmail} onClick={openContact} aria-haspopup="dialog">{email}</a><a href="/Amr-Abdelhay-CV.pdf?v=content-writing" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">{t("Back to top ↑")}</a></div><div className="footer-bottom"><span>{t(profile.name)}</span><span>{t("© 2026 · Cairo, Egypt")}</span></div></footer>
+        <div className="footer-links"><a href={gmail} onClick={openContact} aria-haspopup="dialog">{email}</a><a href="/Amr-Abdelhay-CV.pdf?v=marketing-metrics" download="Amr-Abdelhay-CV-Updated.pdf">{t("Download CV ↓")}</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#">{t("Back to top ↑")}</a></div><div className="footer-bottom"><span>{t(profile.name)}</span><span>{t("© 2026 · Cairo, Egypt")}</span></div></footer>
       <dialog className="contact-dialog" ref={contact} aria-labelledby="contact-heading">
         <form method="dialog"><button aria-label="Close">×</button></form>
         <h2 id="contact-heading">{t("Email me")}</h2>
