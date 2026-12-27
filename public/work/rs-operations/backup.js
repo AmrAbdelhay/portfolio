@@ -1,0 +1,2 @@
+'use strict';
+$('export-migration-backup').onclick=()=>{try{if(!data)throw Error('انتظر تحميل البيانات');const backup={format:'rs-academy-backup-v1',createdAt:new Date().toISOString(),settings:{version:2,clients:data.clients,bookings:allBookings(),cohorts},records:readRecords()};downloadClientBlob(JSON.stringify(backup),'application/json',`RS-Academy-backup-${S.cairoNow().date}.json`);toast('تم تنزيل نسخة العملاء والحجوزات والحضور؛ الشهادات من صفحة الجروب');}catch(e){toast(e.message);}};

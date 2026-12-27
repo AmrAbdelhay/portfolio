@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "catalog": [
+    {
+      "id": "T001",
+      "name": "المحاسب المالي",
+      "count": 8
+    },
+    {
+      "id": "T002",
+      "name": "خبير الضرائب",
+      "count": 12
+    },
+    {
+      "id": "T003",
+      "name": "الأودو",
+      "count": 8
+    },
+    {
+      "id": "T004",
+      "name": "القوائم المالية",
+      "count": 5
+    },
+    {
+      "id": "T005",
+      "name": "المحاسب الشامل",
+      "count": 8
+    }
+  ],
+  "clients": [],
+  "bookings": [],
+  "sessions": [],
+  "attendance": [],
+  "legacyBookings": [],
+  "legacySessions": [],
+  "cohorts": []
+}

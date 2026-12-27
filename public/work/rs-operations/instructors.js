@@ -1,0 +1,1 @@
+(function(root){'use strict';const defaults={T001:{name:'محاضر تجريبي',fees:true},T002:{name:'محاضر تجريبي',fees:true},T003:{name:'محاضر تجريبي',fees:true},T004:{name:'محاضر تجريبي',fees:true},T005:{name:'محاضر تجريبي',fees:false}};root.RSInstructors={defaults,forGroup:g=>({name:g.instructor||defaults[g.type]?.name||'',fees:defaults[g.type]?.fees!==false})};})(globalThis);
