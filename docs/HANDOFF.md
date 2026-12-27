@@ -124,4 +124,4 @@ The Development section and /work/rs#rs-operations display the same bilingual wo
 Section links and manual gallery controls jump directly to their target. Case study links prefetch in production. React cache shares published content within one request. The click effect takes 120 ms and section reveals take 180 ms.
 
 ### Quiet background audio
-The player uses public/portfolio-ambient-soft.wav, a 40-second softened edit of the original 32-second recording. The file has a built-in peak of 3.2% so mobile playback stays quiet. The original source and its generator are preserved.
+The player uses public/portfolio-ambient-clear.wav, a quiet 32-second copy of the original at its native sample rate. The generator applies a linear gain of 0.09 and a 12 ms taper at the loop boundary. Avoid the heavy filtering and saturation used in the previous soft version.

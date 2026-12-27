@@ -62,3 +62,16 @@ for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
 const normalization = .68 / peak;
 for (let i = 0; i < frames; i++) wav.writeInt16LE(Math.round(samples[i] * normalization * 32767), 44 + i * 2);
 fs.writeFileSync(path.join(__dirname, "..", "public", "portfolio-ambient.wav"), wav);
+
+// Keep the original tone and timing. Scale the samples directly so mobile
+// browsers also play the quiet mix, and taper the seam to prevent a click.
+const quiet = Buffer.from(wav);
+const fadeFrames = Math.round(sampleRate * .012);
+for (let i = 0; i < frames; i++) {
+  const offset = 44 + i * 2;
+  const distance = Math.min(i, frames - 1 - i);
+  const fade = Math.min(1, distance / fadeFrames);
+  const sample = wav.readInt16LE(offset);
+  quiet.writeInt16LE(Math.round(sample * .09 * fade), offset);
+}
+fs.writeFileSync(path.join(__dirname, "..", "public", "portfolio-ambient-clear.wav"), quiet);

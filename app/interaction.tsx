@@ -108,7 +108,7 @@ export function PortfolioInteractions({ children }: { children: ReactNode }) {
   function enableMusic() {
     const player = track.current;
     if (!player) return;
-    if (!player.getAttribute("src")) player.src = "/portfolio-ambient-soft.wav";
+    if (!player.getAttribute("src")) player.src = "/portfolio-ambient-clear.wav";
     player.loop = true;
     // The quiet level is baked into the file for browsers that ignore media volume.
     player.volume = 1;
