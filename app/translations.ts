@@ -40,7 +40,8 @@ const arabic: Record<string, string> = {
   "I founded Noga Home, launched distribution in Alexandria and expanded across Egypt. I manage brand creative, paid media, pricing and direct customer sales.": "أسست Noga Home وبدأت التوزيع في الإسكندرية ثم توسعت إلى كل مصر. أدير المحتوى والإعلانات المدفوعة والتسعير والبيع المباشر.",
   "Financial accountant & tax workshops": "ورش المحاسب المالي والضرائب",
   "Sales are from the initial sales role. Workshop advertising is a separate marketing contribution.": "المبيعات من فترة العمل الأولى في المبيعات. إعلانات الورش جزء مستقل من عملي التسويقي.",
-  "I worked as a media buyer on paid campaigns promoting RS financial accountant and tax workshops.": "عملت كـ Media Buyer على حملات إعلانية مدفوعة للترويج لورش المحاسب المالي والضرائب لدى RS.",
+  "Paid campaigns": "الحملات المدفوعة",
+  "I managed paid campaigns for RS accounting and tax workshops.": "أدرت الحملات الإعلانية المدفوعة لورش المحاسب المالي والضرائب في RS.",
   "Development": "البرمجة",
 
   "Identity designed and launched from scratch": "صممت الهوية وأطلقت العلامة من الصفر",

@@ -128,3 +128,9 @@ The player uses public/portfolio-ambient-clear.wav, a quiet 32-second copy of th
 
 ### RS Operations public demo
 The Development card and RS case study link to /work/rs-operations/demo.html. This is the public interface from AmrAbdelhay/rs-academy, codex/initial-import at f590e62, adapted for synthetic data. The real reception, QR scanner, client cards and reports use an in-memory adapter instead of a production backend. The demo has no staff login, external messaging, phone pairing or live certificate delivery. Keep the original staff system isolated. The local QR libraries use html5-qrcode 2.3.8 and qrcodejs 1.0.0.
+
+### RS media buying results
+The RS case study shows estimated revenue, ad spend and blended ROAS once inside the workshop campaign card at /work/rs#rs-campaigns. Use the shared rsPerformance calculation and keep historical sales separate.
+
+### New background music
+The player uses public/portfolio-quiet.wav, a new 48-second stereo loop rendered with node scripts/generate-ambient.cjs. The file has a 2.5% peak and sparse accents. The older audio files are retained.

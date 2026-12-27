@@ -1,4 +1,6 @@
 "use client";
+import { Count } from "./interaction";
+import { blendedRoasNote, rsPerformance } from "./performance";
 import { useTranslation } from "./language";
 import { useEffect, useRef, useState } from "react";
 import type { PortfolioContent } from "./cms/content";
@@ -76,10 +78,29 @@ export function DesignGallery({ brand, designs, feedbackPost }: { brand: string;
   </section>;
 }
 
-export default function RSPortfolio({ designs, campaigns, content }: { designs: PortfolioContent["rsDesigns"]; campaigns: PortfolioContent["rsCampaigns"]; content: PortfolioContent["rsContent"] }) {
+export default function RSPortfolio({ metrics, designs, campaigns, content }: { metrics: PortfolioContent["caseStudies"][number]["metrics"]; designs: PortfolioContent["rsDesigns"]; campaigns: PortfolioContent["rsCampaigns"]; content: PortfolioContent["rsContent"] }) {
   const t = useTranslation();
+  const results = rsPerformance(metrics);
   return <>
-    <section className="rs-section shell" id="rs-campaigns"><span className="section-label">PAID MEDIA / RS</span><h2>{t("Campaigns & results.")}</h2><article className="workshop-feature"><h3>{t("Financial accountant & tax workshops")}</h3><p>{t("I worked as a media buyer on paid campaigns promoting RS financial accountant and tax workshops.")}</p></article><div className="rs-portfolio-grid">{campaigns.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><h3 dir="auto">{t(work.title)}</h3><small>{work.period}</small><p dir="auto">{t(work.description)}</p>{work.objective && <p dir="auto">Objective / {work.objective}</p>}{work.role && <small dir="auto">My role / {work.role}</small>}<dl className="rs-result-grid">{work.metrics.filter(m => m.value).map((m, n) => <div key={n}><dt dir="auto">{m.label}</dt><dd dir="auto">{m.value}</dd></div>)}</dl>{work.note && <p dir="auto">{t(work.note)}</p>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>
+    <section className="rs-section shell" id="rs-campaigns">
+      <span className="section-label">PAID MEDIA / RS</span>
+      <h2>{t(results.metrics.length || campaigns.length ? "Campaigns & results." : "Paid campaigns")}</h2>
+      <article className="workshop-feature">
+        <h3>{t("Financial accountant & tax workshops")}</h3>
+        <p>{t("I managed paid campaigns for RS accounting and tax workshops.")}</p>
+        {results.metrics.length > 0 && (
+          <dl className="workshop-metrics" aria-label={t("Media buying results")}>
+            {results.metrics.map(metric => (
+              <div key={metric.label}>
+                <dt>{t(metric.label)}</dt>
+                <dd><Count value={metric.value} /></dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {results.hasRoas && <p className="workshop-note">{t(blendedRoasNote)}</p>}
+      </article>
+      <div className="rs-portfolio-grid">{campaigns.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><h3 dir="auto">{t(work.title)}</h3><small>{work.period}</small><p dir="auto">{t(work.description)}</p>{work.objective && <p dir="auto">Objective / {work.objective}</p>}{work.role && <small dir="auto">My role / {work.role}</small>}<dl className="rs-result-grid">{work.metrics.filter(m => m.value).map((m, n) => <div key={n}><dt dir="auto">{m.label}</dt><dd dir="auto">{m.value}</dd></div>)}</dl>{work.note && <p dir="auto">{t(work.note)}</p>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>
     <DesignGallery brand="RS" designs={designs} />
     {!!content.length && <section className="rs-section shell" id="rs-content"><span className="section-label">CONTENT / RS</span><h2>{t("The words behind the work.")}</h2><div className="rs-portfolio-grid">{content.map((work, i) => <article className="rs-portfolio-card" key={i}><div className="rs-portfolio-copy"><small dir="auto">{work.format}</small><h3 dir="auto">{t(work.title)}</h3><p dir="auto">{t(work.description)}</p>{work.role && <small dir="auto">My role / {work.role}</small>}{work.text && <div className="rs-written-content" dir="auto">{work.text}</div>}{work.url && <a href={work.url} target="_blank" rel="noreferrer">{t("View related work ↗")}</a>}</div><Pictures images={work.images} title={work.title} /></article>)}</div></section>}
   </>;
