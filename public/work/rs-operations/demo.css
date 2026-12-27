@@ -1,0 +1,31 @@
+.demo-bar, .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.demo-bar a { color: var(--blue); font-weight: 700; }
+.actions { justify-content: flex-start; }
+.actions input, .actions select { width: auto; max-width: 100%; }
+.actions input { flex: 1; min-width: 140px; }
+.actions button, .home-row button { margin: 0; min-height: 42px; }
+.home-metric, .group-card { min-width: 0; }
+.home-metric strong { font-size: clamp(19px, 2vw, 26px); }
+.report-table-wrap { max-height: none; }
+.group-subnav button { min-width: 90px; }
+.demo-note { color: var(--muted); }
+.home-row b { font-size: 15px; }
+.profile-booking { background: #f5f8fd; padding: 18px; }
+@media (max-width: 650px) {
+  .demo-bar { gap: 5px; font-size: 12px; }
+  main > header { flex-wrap: wrap; gap: 6px; }
+  .home-row button, .actions input, .actions select { width: 100%; }
+  .group-subnav { display: grid; grid-template-columns: 1fr 1fr; }
+  .group-subnav button { min-width: 0; }
+  .panel { padding: 16px; }
+  .report-table { white-space: normal; font-size: 12px; }
+  .report-table th, .report-table td { padding: 8px 4px; }
+  .report-summary > div { padding: 10px; }
+}

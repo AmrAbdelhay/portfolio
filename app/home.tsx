@@ -158,6 +158,7 @@ function ProjectGrid({ items }: { items: PortfolioContent["projects"] }) {
                 <div className="project-info">
                   <div><h3>{project.title}</h3><p>{t(project.description)}</p></div>
                 </div>
+                <a className="button primary" href="/work/rs-operations/demo.html">{t("Try RS Operations ↗")}</a>
               </article>;
             }
             if (!image && project.link?.startsWith("https://github.com/")) {

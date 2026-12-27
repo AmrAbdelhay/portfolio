@@ -1288,6 +1288,7 @@ html[lang="ar"] .nav-links a { font-size: 14px; }
 .project-summary .project-info { padding: 0; }
 .project-summary h3 { font-size: clamp(22px, 2.5vw, 32px); }
 .project-summary p { max-width: 78ch; line-height: 1.8; }
+.project-summary .button, #rs-operations .button { margin-top: 18px; }
 .project-card { position: relative; }
 .project-info a::after { content: ""; position: absolute; inset: 0; }
 .project-info p { color: #afb5aa; font-size: 14px; }

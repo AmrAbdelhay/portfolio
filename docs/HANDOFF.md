@@ -125,3 +125,6 @@ Section links and manual gallery controls jump directly to their target. Case st
 
 ### Quiet background audio
 The player uses public/portfolio-ambient-clear.wav, a quiet 32-second copy of the original at its native sample rate. The generator applies a linear gain of 0.09 and a 12 ms taper at the loop boundary. Avoid the heavy filtering and saturation used in the previous soft version.
+
+### RS Operations public demo
+The Development card and the RS case study link to /work/rs-operations/demo.html. This standalone Arabic demo uses the RS Operations styles, scheduling and report calculations with synthetic bookings. Attendance is in memory only. Keep the demo separate from production APIs, real customer data and employee access.

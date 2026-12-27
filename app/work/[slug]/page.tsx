@@ -96,6 +96,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       {operations && <section className="rs-section shell" id="rs-operations">
         <h2>{operations.title}</h2>
         <p className="rs-section-intro">{t(operations.description)}</p>
+        <a className="button primary" href="/work/rs-operations/demo.html">{t("Try RS Operations ↗")}</a>
       </section>}
       <RSPortfolio designs={rsDesigns} campaigns={rsCampaigns} content={rsContent} />{!!rsWorks.length && <RSGallery works={rsWorks} />}</>}
     {!noga && <section className="detail-chapters shell"><div className="section-label"><span>01</span> {t("My work at")} {study.name}</div><div className="detail-chapter-list">{detail.chapters.filter(chapter => study.template !== "rs" || !/^(Sales|Operations) ·/.test(chapter.title)).map(chapter => <article key={chapter.number}><span className="chapter-number">{chapter.number}</span><div><h2>{t(chapter.title)}</h2><p>{t(chapter.text)}</p><small>{t(chapter.evidence)}</small></div></article>)}</div></section>}
